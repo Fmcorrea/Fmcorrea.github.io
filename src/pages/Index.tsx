@@ -279,7 +279,7 @@ function SleepyBearMascot({ mood, message, onNextQuote }: { mood: 'sleepy' | 'sn
   );
 }
 
-export default Index() {
+export default function Index() {
   const { toast } = useToast();
   const [activeTab, setActiveTab] = useState<string>("monitor");
   const [currentTheme, setCurrentTheme] = useState<SleepTheme>("starry");
