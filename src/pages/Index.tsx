@@ -1418,7 +1418,7 @@ export default function Index() {
               </svg>
             </div>
 
-            {mood === 'snoring' && (
+            {mascotMood === 'snoring' && (
               <div className="absolute -top-3 right-1 z-50 flex space-x-1 pointer-events-none">
                 <span className="text-[10px] font-black text-amber-300 animate-bounce bg-black/80 px-1 py-0.2 rounded-full border border-amber-400">z</span>
                 <span className="text-xs font-black text-amber-200 animate-bounce delay-150 bg-black/80 px-1 py-0.2 rounded-full border border-amber-400">Z</span>
