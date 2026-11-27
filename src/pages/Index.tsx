@@ -190,13 +190,36 @@ function StickyForegroundMascot({ mood, message, onNextQuote }: { mood: 'sleepy'
           {/* Sticker White Outline Effect */}
           <div className="absolute inset-0 bg-white rounded-3xl transform rotate-3 scale-105 shadow-xl border-4 border-amber-300"></div>
           
-          {/* Sticker Image */}
-          <div className="absolute inset-0 rounded-2xl overflow-hidden bg-amber-950 flex items-center justify-center border-2 border-amber-200 z-10">
-            <img
-              src="/mascot-sticker.png"
-              alt="Nocty o Ursinho Bonachão"
-              className="w-full h-full object-cover object-center filter saturate-125 contrast-110"
-            />
+          {/* SVG Ursinho Bonachão Dorminhoco Desenhado */}
+          <div className="absolute inset-0 rounded-2xl overflow-hidden bg-amber-800 flex items-center justify-center border-2 border-amber-300 z-10">
+            <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-md">
+              {/* Orelhas */}
+              <circle cx="28" cy="32" r="14" fill="#92400e" />
+              <circle cx="28" cy="32" r="8" fill="#fde68a" />
+              <circle cx="72" cy="32" r="14" fill="#92400e" />
+              <circle cx="72" cy="32" r="8" fill="#fde68a" />
+
+              {/* Cabeça do Ursinho Bonachão */}
+              <circle cx="50" cy="54" r="32" fill="#b45309" />
+
+              {/* Gorro de Dormir com Pompom */}
+              <path d="M 28 45 Q 50 10 82 25 Q 70 42 50 45 Z" fill="#6366f1" />
+              <circle cx="85" cy="27" r="7" fill="#fde68a" />
+              <path d="M 24 45 Q 50 52 76 45" fill="none" stroke="#e0e7ff" strokeWidth="5" strokeLinecap="round" />
+
+              {/* Focinho fofinho */}
+              <ellipse cx="50" cy="63" rx="15" ry="11" fill="#fde68a" />
+              <ellipse cx="50" cy="59" rx="6" ry="4" fill="#451a03" />
+              <path d="M 45 68 Q 50 73 55 68" fill="none" stroke="#451a03" strokeWidth="3" strokeLinecap="round" />
+
+              {/* Olhos a dormir (Traços felizes curvos) */}
+              <path d="M 36 53 Q 41 58 46 53" fill="none" stroke="#451a03" strokeWidth="3.5" strokeLinecap="round" />
+              <path d="M 54 53 Q 59 58 64 53" fill="none" stroke="#451a03" strokeWidth="3.5" strokeLinecap="round" />
+
+              {/* Bochechas coradas */}
+              <circle cx="34" cy="60" r="5" fill="#f43f5e" opacity="0.6" />
+              <circle cx="66" cy="60" r="5" fill="#f43f5e" opacity="0.6" />
+            </svg>
           </div>
 
           {/* Floating Zzz Comics Effect */}
