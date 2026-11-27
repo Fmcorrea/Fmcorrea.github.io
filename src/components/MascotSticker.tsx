@@ -8,8 +8,8 @@ export function MascotSticker({ className = "", size = "normal" }: { className?:
   return (
     <div className={`relative ${dimensionClass} ${className} flex items-center justify-center select-none`}>
       <img
-        src="/mascot-sticker.png"
-        alt="Mascot Sticker"
+        src="/nocty-bear-sticker.png"
+        alt="Nocty Bear Sticker"
         className="w-full h-full object-contain drop-shadow-[0_16px_32px_rgba(0,0,0,0.9)]"
       />
     </div>
