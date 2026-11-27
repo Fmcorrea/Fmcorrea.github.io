@@ -77,7 +77,7 @@ export interface ExerciseItem {
   xpReward: number;
 }
 
-// Lúdicos & Infantis fundos noturnos
+// Fundos noturnos
 const BG_SCENARIOS = [
   {
     id: "moon_bear",
@@ -176,103 +176,10 @@ const INITIAL_HISTORY: NightRecord[] = [
   { id: "h5", date: "Há 5 dias", durationMinutes: 450, snoreScore: 82, snoreCount: 8, avgVolumeDb: 41, xpEarned: 160, factors: [] },
 ];
 
-// --- STICKY FOREGROUND COMIC-STYLE TRANSPARENT STICKER MASCOT COMPONENT ---
-function StickyForegroundMascot({ mood, message, onNextQuote }: { mood: 'sleepy' | 'snoring' | 'alert' | 'celebrate' | 'workout', message: string, onNextQuote: () => void }) {
-  return (
-    <div className="sticky top-16 z-40 max-w-md mx-auto px-4 pt-3 pb-2 pointer-events-none">
-      <div className="relative flex items-end space-x-2 pointer-events-auto">
-        
-        {/* Mascot Sticker Cutout - Transparent Background, Die-Cut White Outline & Drop Shadow */}
-        <div
-          onClick={onNextQuote}
-          className="relative shrink-0 w-24 h-28 cursor-pointer transform hover:scale-105 transition-transform group"
-          title="Toque no Nocty para nova dica!"
-        >
-          {/* Pure Die-Cut Character with thick white die-cut sticker border */}
-          <div className="absolute inset-0 flex items-center justify-center filter drop-shadow-[0_8px_10px_rgba(0,0,0,0.6)]">
-            <svg viewBox="0 0 100 110" className="w-full h-full overflow-visible">
-              {/* Die-cut thick white contour border */}
-              <defs>
-                <filter id="sticker-outline" x="-20%" y="-20%" width="140%" height="140%">
-                  <feMorphology in="SourceAlpha" operator="dilate" radius="4" result="outer" />
-                  <feFlood floodColor="#ffffff" result="white" />
-                  <feComposite in="white" in2="outer" operator="in" result="outline" />
-                  <feMerge>
-                    <feMergeNode in="outline" />
-                    <feMergeNode in="SourceGraphic" />
-                  </feMerge>
-                </filter>
-              </defs>
-
-              <g filter="url(#sticker-outline)">
-                {/* Orelhas */}
-                <circle cx="28" cy="36" r="14" fill="#92400e" />
-                <circle cx="28" cy="36" r="8" fill="#fde68a" />
-                <circle cx="72" cy="36" r="14" fill="#92400e" />
-                <circle cx="72" cy="36" r="8" fill="#fde68a" />
-
-                {/* Cabeça do Ursinho Bonachão */}
-                <circle cx="50" cy="58" r="32" fill="#b45309" />
-
-                {/* Gorro de Dormir com Pompom */}
-                <path d="M 28 48 Q 50 12 82 28 Q 70 45 50 48 Z" fill="#6366f1" />
-                <circle cx="85" cy="30" r="7" fill="#fde68a" />
-                <path d="M 24 48 Q 50 55 76 48" fill="none" stroke="#e0e7ff" strokeWidth="5" strokeLinecap="round" />
-
-                {/* Focinho fofinho */}
-                <ellipse cx="50" cy="67" rx="15" ry="11" fill="#fde68a" />
-                <ellipse cx="50" cy="63" rx="6" ry="4" fill="#451a03" />
-                <path d="M 45 72 Q 50 77 55 72" fill="none" stroke="#451a03" strokeWidth="3" strokeLinecap="round" />
-
-                {/* Olhos a dormir (Traços felizes curvos) */}
-                <path d="M 36 57 Q 41 62 46 57" fill="none" stroke="#451a03" strokeWidth="3.5" strokeLinecap="round" />
-                <path d="M 54 57 Q 59 62 64 57" fill="none" stroke="#451a03" strokeWidth="3.5" strokeLinecap="round" />
-
-                {/* Bochechas coradas */}
-                <circle cx="34" cy="64" r="5" fill="#f43f5e" opacity="0.6" />
-                <circle cx="66" cy="64" r="5" fill="#f43f5e" opacity="0.6" />
-              </g>
-            </svg>
-          </div>
-
-          {/* Floating Zzz Comics Effect */}
-          {mood === 'snoring' && (
-            <div className="absolute -top-4 right-0 z-30 flex space-x-1 pointer-events-none">
-              <span className="text-xs font-black text-amber-300 animate-bounce bg-black/80 px-1.5 py-0.5 rounded-full border border-amber-400 shadow-md">z</span>
-              <span className="text-sm font-black text-amber-200 animate-bounce delay-150 bg-black/80 px-1.5 py-0.5 rounded-full border border-amber-400 shadow-md">Z</span>
-            </div>
-          )}
-        </div>
-
-        {/* Comic Book Speech Bubble */}
-        <div
-          onClick={onNextQuote}
-          className="flex-1 bg-white text-zinc-900 border-4 border-amber-400 p-3 rounded-2xl shadow-2xl relative cursor-pointer hover:bg-amber-50 transition-colors mb-2 transform -rotate-1"
-          title="Toque para nova fala"
-        >
-          {/* Comic Tail pointer to left */}
-          <div className="absolute -left-3.5 bottom-5 w-0 h-0 border-t-[8px] border-t-transparent border-r-[14px] border-r-amber-400 border-b-[8px] border-b-transparent"></div>
-          <div className="absolute -left-2.5 bottom-5 w-0 h-0 border-t-[6px] border-t-transparent border-r-[12px] border-r-white border-b-[6px] border-b-transparent"></div>
-
-          <div className="flex items-center justify-between mb-0.5">
-            <span className="text-[10px] font-black text-amber-700 uppercase tracking-widest">Balão do Nocty</span>
-            <span className="text-[9px] text-zinc-400 font-bold">(Toque p/ ler mais)</span>
-          </div>
-          <p className="text-xs font-bold text-zinc-900 leading-tight">
-            "{message}"
-          </p>
-        </div>
-
-      </div>
-    </div>
-  );
-}
-
 export default function Index() {
   const { toast } = useToast();
   const [activeTab, setActiveTab] = useState<string>("monitor");
 
-  // Background random scenario changing automatically when user changes tab
   const [currentBg, setCurrentBg] = useState(BG_SCENARIOS[0]);
 
   useEffect(() => {
@@ -288,7 +195,6 @@ export default function Index() {
     setCurrentBg(newBg);
   };
 
-  // Mascot quotes & moods
   const quotes = [
     "Dormir bem é a chave para conquistar o dia seguinte! Estou a vigiar o teu sono.",
     "Lembra-te: evitar jantares pesados ajuda a manter as vias aéreas livres de ressonar.",
@@ -303,7 +209,6 @@ export default function Index() {
     setQuoteIndex((prev) => (prev + 1) % quotes.length);
   };
 
-  // User Stats & Persistence
   const [stats, setStats] = useState<UserStats>(() => {
     const saved = localStorage.getItem("noctra_stats");
     if (saved) {
@@ -316,7 +221,6 @@ export default function Index() {
     localStorage.setItem("noctra_stats", JSON.stringify(stats));
   }, [stats]);
 
-  // History & Persistence
   const [history, setHistory] = useState<NightRecord[]>(() => {
     const saved = localStorage.getItem("noctra_history");
     if (saved) {
@@ -329,7 +233,6 @@ export default function Index() {
     localStorage.setItem("noctra_history", JSON.stringify(history));
   }, [history]);
 
-  // Missions & Badges
   const [missions, setMissions] = useState<Mission[]>(() => {
     const saved = localStorage.getItem("noctra_missions");
     if (saved) {
@@ -366,12 +269,10 @@ export default function Index() {
   const [lastNightSummary, setLastNightSummary] = useState<NightRecord | null>(null);
   const [showSummaryModal, setShowSummaryModal] = useState(false);
 
-  // Mascot dynamic mood during monitor
   const mascotMood = isMonitoring 
     ? (currentDb > sensitivityDb ? 'alert' : 'snoring') 
     : 'sleepy';
 
-  // Audio refs
   const audioContextRef = useRef<AudioContext | null>(null);
   const analyserRef = useRef<AnalyserNode | null>(null);
   const mediaStreamRef = useRef<MediaStream | null>(null);
@@ -660,7 +561,7 @@ export default function Index() {
   return (
     <div className="min-h-screen relative text-white pb-28 font-sans antialiased selection:bg-[#6366f1]/30 selection:text-white">
       
-      {/* Dynamic Immersive Background Image with Dark Overlay */}
+      {/* Background Image */}
       <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
         <div 
           className="absolute inset-0 bg-cover bg-center transition-all duration-1000 scale-105 filter blur-[1px]"
@@ -717,7 +618,6 @@ export default function Index() {
           </div>
         </div>
       </header>
-
 
       {/* MAIN CONTAINER */}
       <main className="max-w-md mx-auto px-4 pt-2 space-y-4 relative z-10">
@@ -804,7 +704,6 @@ export default function Index() {
                   </p>
                 </div>
                   
-                {/* Factor Selector */}
                 <div className="space-y-2">
                   <label className="text-xs font-medium text-indigo-200/90 block">Fatores noturnos de hoje:</label>
                   <div className="flex flex-wrap gap-1.5">
@@ -828,7 +727,6 @@ export default function Index() {
                   </div>
                 </div>
 
-                {/* Sensitivity Slider */}
                 <div className="space-y-2 bg-black/50 p-4 rounded-xl border border-white/15">
                   <div className="flex justify-between items-center text-xs">
                     <span className="text-indigo-200/90 font-medium">Sensibilidade do Limiar (dB)</span>
@@ -935,7 +833,6 @@ export default function Index() {
             {coupleTab === "individual" ? (
               <div className="space-y-4">
                 
-                {/* Level Card */}
                 <div className="bg-black/40 backdrop-blur-md border border-white/20 p-5 rounded-2xl relative overflow-hidden space-y-3">
                   <div className="absolute top-0 right-0 p-6 opacity-10 pointer-events-none">
                     <Trophy className="w-24 h-24 text-amber-400" />
@@ -958,7 +855,6 @@ export default function Index() {
                   </div>
                 </div>
 
-                {/* Weekly Missions */}
                 <div className="bg-black/40 backdrop-blur-md border border-white/20 p-5 rounded-2xl space-y-3">
                   <div className="flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-indigo-400" />
@@ -988,7 +884,6 @@ export default function Index() {
                   </div>
                 </div>
 
-                {/* Badges Gallery */}
                 <div className="bg-black/40 backdrop-blur-md border border-white/20 p-5 rounded-2xl space-y-3">
                   <div className="flex items-center gap-2">
                     <Award className="w-4 h-4 text-emerald-400" />
@@ -1308,7 +1203,7 @@ export default function Index() {
         </DialogContent>
       </Dialog>
 
-      {/* BOTTOM MOBILE NAVIGATION BAR WITH OVERLAPPING CORNER NOCTY */}
+      {/* BOTTOM MOBILE NAVIGATION BAR WITH CORNER MASCOT STICKER */}
       <nav className="fixed bottom-0 left-0 right-0 bg-black/90 backdrop-blur-xl border-t border-white/15 z-40 py-2 px-4">
         <div className="max-w-md mx-auto flex justify-between items-center pr-28">
           
@@ -1354,10 +1249,9 @@ export default function Index() {
 
         </div>
 
-        {/* BOTTOM RIGHT OVERLAPPING NOCTY STICKER WITH SPEECH BUBBLE */}
+        {/* CORNER MASCOT STICKER WITH SPEECH BUBBLE */}
         <div className="absolute right-3 bottom-1 z-50 flex items-end pointer-events-auto">
           
-          {/* Mini Comic Bubble to the left of Nocty */}
           <div
             onClick={cycleQuote}
             className="mr-1.5 mb-8 bg-white text-zinc-900 p-2.5 rounded-2xl shadow-2xl max-w-[160px] cursor-pointer hover:bg-amber-50 transform -rotate-2 border-2 border-indigo-400"
@@ -1368,7 +1262,6 @@ export default function Index() {
             </p>
           </div>
 
-          {/* Die-Cut Sticker Nocty over-flowing top of menu matching reference */}
           <div
             onClick={cycleQuote}
             className="cursor-pointer transform hover:scale-105 transition-transform group"
