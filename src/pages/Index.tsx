@@ -175,75 +175,83 @@ const INITIAL_HISTORY: NightRecord[] = [
   { id: "h5", date: "Há 5 dias", durationMinutes: 450, snoreScore: 82, snoreCount: 8, avgVolumeDb: 41, xpEarned: 160, factors: [] },
 ];
 
-// --- STICKY FOREGROUND COMIC-STYLE STICKER MASCOT COMPONENT ---
+// --- STICKY FOREGROUND COMIC-STYLE TRANSPARENT STICKER MASCOT COMPONENT ---
 function StickyForegroundMascot({ mood, message, onNextQuote }: { mood: 'sleepy' | 'snoring' | 'alert' | 'celebrate' | 'workout', message: string, onNextQuote: () => void }) {
   return (
     <div className="sticky top-16 z-40 max-w-md mx-auto px-4 pt-3 pb-2 pointer-events-none">
       <div className="relative flex items-end space-x-2 pointer-events-auto">
         
-        {/* Mascot Sticker Cutout - Bonachão & Ursinho Dorminhoco */}
+        {/* Mascot Sticker Cutout - Transparent Background, Die-Cut White Outline & Drop Shadow */}
         <div
           onClick={onNextQuote}
-          className="relative shrink-0 w-24 h-28 cursor-pointer transform hover:scale-105 transition-transform group filter drop-shadow-[0_10px_15px_rgba(0,0,0,0.8)]"
+          className="relative shrink-0 w-24 h-28 cursor-pointer transform hover:scale-105 transition-transform group"
           title="Toque no Nocty para nova dica!"
         >
-          {/* Sticker White Outline Effect */}
-          <div className="absolute inset-0 bg-white rounded-3xl transform rotate-3 scale-105 shadow-xl border-4 border-amber-300"></div>
-          
-          {/* SVG Ursinho Bonachão Dorminhoco Desenhado */}
-          <div className="absolute inset-0 rounded-2xl overflow-hidden bg-amber-800 flex items-center justify-center border-2 border-amber-300 z-10">
-            <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-md">
-              {/* Orelhas */}
-              <circle cx="28" cy="32" r="14" fill="#92400e" />
-              <circle cx="28" cy="32" r="8" fill="#fde68a" />
-              <circle cx="72" cy="32" r="14" fill="#92400e" />
-              <circle cx="72" cy="32" r="8" fill="#fde68a" />
+          {/* Pure Die-Cut Character with thick white die-cut sticker border */}
+          <div className="absolute inset-0 flex items-center justify-center filter drop-shadow-[0_8px_10px_rgba(0,0,0,0.6)]">
+            <svg viewBox="0 0 100 110" className="w-full h-full overflow-visible">
+              {/* Die-cut thick white contour border */}
+              <defs>
+                <filter id="sticker-outline" x="-20%" y="-20%" width="140%" height="140%">
+                  <feMorphology in="SourceAlpha" operator="dilate" radius="4" result="outer" />
+                  <feFlood floodColor="#ffffff" result="white" />
+                  <feComposite in="white" in2="outer" operator="in" result="outline" />
+                  <feMerge>
+                    <feMergeNode in="outline" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
 
-              {/* Cabeça do Ursinho Bonachão */}
-              <circle cx="50" cy="54" r="32" fill="#b45309" />
+              <g filter="url(#sticker-outline)">
+                {/* Orelhas */}
+                <circle cx="28" cy="36" r="14" fill="#92400e" />
+                <circle cx="28" cy="36" r="8" fill="#fde68a" />
+                <circle cx="72" cy="36" r="14" fill="#92400e" />
+                <circle cx="72" cy="36" r="8" fill="#fde68a" />
 
-              {/* Gorro de Dormir com Pompom */}
-              <path d="M 28 45 Q 50 10 82 25 Q 70 42 50 45 Z" fill="#6366f1" />
-              <circle cx="85" cy="27" r="7" fill="#fde68a" />
-              <path d="M 24 45 Q 50 52 76 45" fill="none" stroke="#e0e7ff" strokeWidth="5" strokeLinecap="round" />
+                {/* Cabeça do Ursinho Bonachão */}
+                <circle cx="50" cy="58" r="32" fill="#b45309" />
 
-              {/* Focinho fofinho */}
-              <ellipse cx="50" cy="63" rx="15" ry="11" fill="#fde68a" />
-              <ellipse cx="50" cy="59" rx="6" ry="4" fill="#451a03" />
-              <path d="M 45 68 Q 50 73 55 68" fill="none" stroke="#451a03" strokeWidth="3" strokeLinecap="round" />
+                {/* Gorro de Dormir com Pompom */}
+                <path d="M 28 48 Q 50 12 82 28 Q 70 45 50 48 Z" fill="#6366f1" />
+                <circle cx="85" cy="30" r="7" fill="#fde68a" />
+                <path d="M 24 48 Q 50 55 76 48" fill="none" stroke="#e0e7ff" strokeWidth="5" strokeLinecap="round" />
 
-              {/* Olhos a dormir (Traços felizes curvos) */}
-              <path d="M 36 53 Q 41 58 46 53" fill="none" stroke="#451a03" strokeWidth="3.5" strokeLinecap="round" />
-              <path d="M 54 53 Q 59 58 64 53" fill="none" stroke="#451a03" strokeWidth="3.5" strokeLinecap="round" />
+                {/* Focinho fofinho */}
+                <ellipse cx="50" cy="67" rx="15" ry="11" fill="#fde68a" />
+                <ellipse cx="50" cy="63" rx="6" ry="4" fill="#451a03" />
+                <path d="M 45 72 Q 50 77 55 72" fill="none" stroke="#451a03" strokeWidth="3" strokeLinecap="round" />
 
-              {/* Bochechas coradas */}
-              <circle cx="34" cy="60" r="5" fill="#f43f5e" opacity="0.6" />
-              <circle cx="66" cy="60" r="5" fill="#f43f5e" opacity="0.6" />
+                {/* Olhos a dormir (Traços felizes curvos) */}
+                <path d="M 36 57 Q 41 62 46 57" fill="none" stroke="#451a03" strokeWidth="3.5" strokeLinecap="round" />
+                <path d="M 54 57 Q 59 62 64 57" fill="none" stroke="#451a03" strokeWidth="3.5" strokeLinecap="round" />
+
+                {/* Bochechas coradas */}
+                <circle cx="34" cy="64" r="5" fill="#f43f5e" opacity="0.6" />
+                <circle cx="66" cy="64" r="5" fill="#f43f5e" opacity="0.6" />
+              </g>
             </svg>
           </div>
 
           {/* Floating Zzz Comics Effect */}
           {mood === 'snoring' && (
-            <div className="absolute -top-4 -right-2 z-30 flex space-x-1">
-              <span className="text-xs font-black text-amber-300 animate-bounce bg-black/80 px-1.5 py-0.5 rounded-full border border-amber-400">z</span>
-              <span className="text-sm font-black text-amber-200 animate-bounce delay-150 bg-black/80 px-1.5 py-0.5 rounded-full border border-amber-400">Z</span>
+            <div className="absolute -top-4 right-0 z-30 flex space-x-1 pointer-events-none">
+              <span className="text-xs font-black text-amber-300 animate-bounce bg-black/80 px-1.5 py-0.5 rounded-full border border-amber-400 shadow-md">z</span>
+              <span className="text-sm font-black text-amber-200 animate-bounce delay-150 bg-black/80 px-1.5 py-0.5 rounded-full border border-amber-400 shadow-md">Z</span>
             </div>
           )}
-
-          <div className="absolute bottom-1 left-1 right-1 z-20 text-center bg-black/80 backdrop-blur-sm rounded-md py-0.5 border border-white/20">
-            <span className="text-[9px] font-black text-amber-300 tracking-wider">NOCTY 🧸</span>
-          </div>
         </div>
 
         {/* Comic Book Speech Bubble */}
         <div
           onClick={onNextQuote}
-          className="flex-1 bg-white text-zinc-900 border-4 border-amber-400 p-3 rounded-2xl shadow-2xl relative cursor-pointer hover:bg-amber-50 transition-colors mb-4 transform -rotate-1"
+          className="flex-1 bg-white text-zinc-900 border-4 border-amber-400 p-3 rounded-2xl shadow-2xl relative cursor-pointer hover:bg-amber-50 transition-colors mb-2 transform -rotate-1"
           title="Toque para nova fala"
         >
           {/* Comic Tail pointer to left */}
-          <div className="absolute -left-3.5 bottom-6 w-0 h-0 border-t-[8px] border-t-transparent border-r-[14px] border-r-amber-400 border-b-[8px] border-b-transparent"></div>
-          <div className="absolute -left-2.5 bottom-6 w-0 h-0 border-t-[6px] border-t-transparent border-r-[12px] border-r-white border-b-[6px] border-b-transparent"></div>
+          <div className="absolute -left-3.5 bottom-5 w-0 h-0 border-t-[8px] border-t-transparent border-r-[14px] border-r-amber-400 border-b-[8px] border-b-transparent"></div>
+          <div className="absolute -left-2.5 bottom-5 w-0 h-0 border-t-[6px] border-t-transparent border-r-[12px] border-r-white border-b-[6px] border-b-transparent"></div>
 
           <div className="flex items-center justify-between mb-0.5">
             <span className="text-[10px] font-black text-amber-700 uppercase tracking-widest">Balão do Nocty</span>
