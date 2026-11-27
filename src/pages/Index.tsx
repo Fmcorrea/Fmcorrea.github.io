@@ -78,38 +78,26 @@ export interface ExerciseItem {
 
 type SleepTheme = "starry" | "aurora" | "midnight" | "nebula";
 
-const THEMES: Record<SleepTheme, { name: string; bg: string; cardBg: string; border: string; accent: string; glow: string }> = {
+const THEMES: Record<SleepTheme, { name: string; bgImage: string; overlay: string }> = {
   starry: {
     name: "Céu Estrelado",
-    bg: "bg-gradient-to-b from-[#060511] via-[#090b1e] to-[#04030a]",
-    cardBg: "bg-[#111322]/90 backdrop-blur-xl",
-    border: "border-indigo-500/20",
-    accent: "#6366f1",
-    glow: "from-indigo-500/10 via-purple-500/5 to-transparent"
+    bgImage: "https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=1920&auto=format&fit=crop",
+    overlay: "bg-[#060511]/85"
   },
   aurora: {
     name: "Aurora Boreal",
-    bg: "bg-gradient-to-b from-[#031114] via-[#071924] to-[#02090e]",
-    cardBg: "bg-[#0d1c28]/90 backdrop-blur-xl",
-    border: "border-emerald-500/20",
-    accent: "#10b981",
-    glow: "from-emerald-500/10 via-teal-500/5 to-transparent"
+    bgImage: "https://images.unsplash.com/photo-1531306728370-e2ebd9d7bb99?q=80&w=1920&auto=format&fit=crop",
+    overlay: "bg-[#031114]/85"
   },
   midnight: {
     name: "Nuvens da Madrugada",
-    bg: "bg-gradient-to-b from-[#09090b] via-[#12111a] to-[#060608]",
-    cardBg: "bg-[#16161d]/90 backdrop-blur-xl",
-    border: "border-purple-500/20",
-    accent: "#8b5cf6",
-    glow: "from-purple-500/10 via-indigo-500/5 to-transparent"
+    bgImage: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1920&auto=format&fit=crop",
+    overlay: "bg-[#09090b]/85"
   },
   nebula: {
     name: "Lua & Névoa",
-    bg: "bg-gradient-to-b from-[#100818] via-[#1a0f2b] to-[#08040d]",
-    cardBg: "bg-[#1f1330]/90 backdrop-blur-xl",
-    border: "border-violet-500/20",
-    accent: "#a855f7",
-    glow: "from-violet-500/10 via-pink-500/5 to-transparent"
+    bgImage: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=1920&auto=format&fit=crop",
+    overlay: "bg-[#100818]/85"
   }
 };
 
@@ -655,8 +643,23 @@ export default function Index() {
 
   const currentThemeConfig = THEMES[currentTheme];
 
+  // Random theme on tab change
+  const handleTabChange = (tab: string) => {
+    setActiveTab(tab);
+    const themeKeys = Object.keys(THEMES) as SleepTheme[];
+    const randomKey = themeKeys[Math.floor(Math.random() * themeKeys.length)];
+    setCurrentTheme(randomKey);
+  };
+
   return (
-    <div className={`min-h-screen ${currentThemeConfig.bg} text-[#f4f4f5] pb-24 font-sans antialiased selection:bg-[#6366f1]/30 selection:text-[#f4f4f5] transition-colors duration-500`}>
+    <div className="min-h-screen text-[#f4f4f5] pb-24 font-sans antialiased selection:bg-[#6366f1]/30 selection:text-[#f4f4f5] relative overflow-hidden">
+      
+      {/* Background Image with Night Theme Overlay */}
+      <div
+        className="fixed inset-0 z-0 bg-cover bg-center transition-all duration-700 pointer-events-none scale-105"
+        style={{ backgroundImage: `url('${currentThemeConfig.bgImage}')` }}
+      />
+      <div className={`fixed inset-0 z-0 ${currentThemeConfig.overlay} backdrop-blur-md transition-colors duration-700`} />
       
       {/* Dimmed Nightscreen Overlay */}
       {isDimmed && (
@@ -1354,8 +1357,8 @@ export default function Index() {
       <nav className="fixed bottom-0 left-0 right-0 bg-[#060511]/90 backdrop-blur-xl border-t border-indigo-500/20 z-40 py-2 px-6">
         <div className="max-w-md mx-auto flex justify-between items-center">
           
-          <button 
-            onClick={() => setActiveTab("monitor")}
+          <button
+            onClick={() => handleTabChange("monitor")}
             className={`flex flex-col items-center space-y-1 transition-colors ${
               activeTab === "monitor" ? 'text-[#6366f1]' : 'text-zinc-500 hover:text-indigo-200/70'
             }`}
@@ -1364,8 +1367,8 @@ export default function Index() {
             <span className="text-[10px] font-medium">Monitorizar</span>
           </button>
 
-          <button 
-            onClick={() => setActiveTab("challenges")}
+          <button
+            onClick={() => handleTabChange("challenges")}
             className={`flex flex-col items-center space-y-1 transition-colors ${
               activeTab === "challenges" ? 'text-[#6366f1]' : 'text-zinc-500 hover:text-indigo-200/70'
             }`}
@@ -1374,8 +1377,8 @@ export default function Index() {
             <span className="text-[10px] font-medium">Desafios</span>
           </button>
 
-          <button 
-            onClick={() => setActiveTab("history")}
+          <button
+            onClick={() => handleTabChange("history")}
             className={`flex flex-col items-center space-y-1 transition-colors ${
               activeTab === "history" ? 'text-[#6366f1]' : 'text-zinc-500 hover:text-zinc-300'
             }`}
@@ -1384,8 +1387,8 @@ export default function Index() {
             <span className="text-[10px] font-medium">Histórico</span>
           </button>
 
-          <button 
-            onClick={() => setActiveTab("exercises")}
+          <button
+            onClick={() => handleTabChange("exercises")}
             className={`flex flex-col items-center space-y-1 transition-colors ${
               activeTab === "exercises" ? 'text-[#6366f1]' : 'text-zinc-500 hover:text-zinc-300'
             }`}
