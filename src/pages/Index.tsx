@@ -175,51 +175,62 @@ const INITIAL_HISTORY: NightRecord[] = [
   { id: "h5", date: "Há 5 dias", durationMinutes: 450, snoreScore: 82, snoreCount: 8, avgVolumeDb: 41, xpEarned: 160, factors: [] },
 ];
 
-// --- STICKY FOREGROUND STICKER MASCOT COMPONENT ---
+// --- STICKY FOREGROUND COMIC-STYLE STICKER MASCOT COMPONENT ---
 function StickyForegroundMascot({ mood, message, onNextQuote }: { mood: 'sleepy' | 'snoring' | 'alert' | 'celebrate' | 'workout', message: string, onNextQuote: () => void }) {
   return (
-    <div className="sticky top-16 z-30 max-w-md mx-auto px-4 pt-3 pb-2 pointer-events-none">
-      <div
-        onClick={onNextQuote}
-        className="pointer-events-auto bg-black/85 backdrop-blur-2xl border-2 border-indigo-400/60 p-3 rounded-3xl shadow-2xl shadow-indigo-500/30 flex items-center space-x-3 cursor-pointer hover:border-indigo-300 transition-all transform hover:scale-[1.01] relative group"
-        title="Toque no Nocty para nova dica"
-      >
-        {/* Sticker style cutout glowing badge */}
-        <div className="absolute -top-3 -left-2 bg-gradient-to-r from-amber-400 to-amber-500 text-black text-[9px] font-black px-2 py-0.5 rounded-full shadow-md uppercase tracking-wider border border-white/40">
-          Sticker
-        </div>
-
-        {/* Real Cartoon Mascot Image Sticker */}
-        <div className="relative shrink-0 w-16 h-16 flex items-center justify-center">
-          <div className="absolute inset-0 bg-indigo-500/30 rounded-full blur-md animate-pulse"></div>
-          <div className="w-16 h-16 rounded-2xl overflow-hidden border-2 border-white/30 shadow-xl bg-indigo-950 flex items-center justify-center relative z-10 transform group-hover:rotate-3 transition-transform">
+    <div className="sticky top-16 z-40 max-w-md mx-auto px-4 pt-3 pb-2 pointer-events-none">
+      <div className="relative flex items-end space-x-2 pointer-events-auto">
+        
+        {/* Mascot Sticker Cutout - Bonachão & Ursinho Dorminhoco */}
+        <div
+          onClick={onNextQuote}
+          className="relative shrink-0 w-24 h-28 cursor-pointer transform hover:scale-105 transition-transform group filter drop-shadow-[0_10px_15px_rgba(0,0,0,0.8)]"
+          title="Toque no Nocty para nova dica!"
+        >
+          {/* Sticker White Outline Effect */}
+          <div className="absolute inset-0 bg-white rounded-3xl transform rotate-3 scale-105 shadow-xl border-4 border-amber-300"></div>
+          
+          {/* Sticker Image */}
+          <div className="absolute inset-0 rounded-2xl overflow-hidden bg-amber-950 flex items-center justify-center border-2 border-amber-200 z-10">
             <img
               src="/mascot-sticker.png"
-              alt="Nocty Mascot Sticker"
-              className="w-full h-full object-cover filter contrast-110"
+              alt="Nocty o Ursinho Bonachão"
+              className="w-full h-full object-cover object-center filter saturate-125 contrast-110"
             />
           </div>
-          {/* Floating Zzz for snoring */}
+
+          {/* Floating Zzz Comics Effect */}
           {mood === 'snoring' && (
-            <div className="absolute -top-2 right-0 z-20 flex space-x-0.5 pointer-events-none">
-              <span className="text-[10px] text-indigo-200 font-extrabold animate-bounce">z</span>
-              <span className="text-xs text-indigo-300 font-extrabold animate-bounce delay-100">Z</span>
+            <div className="absolute -top-4 -right-2 z-30 flex space-x-1">
+              <span className="text-xs font-black text-amber-300 animate-bounce bg-black/80 px-1.5 py-0.5 rounded-full border border-amber-400">z</span>
+              <span className="text-sm font-black text-amber-200 animate-bounce delay-150 bg-black/80 px-1.5 py-0.5 rounded-full border border-amber-400">Z</span>
             </div>
           )}
+
+          <div className="absolute bottom-1 left-1 right-1 z-20 text-center bg-black/80 backdrop-blur-sm rounded-md py-0.5 border border-white/20">
+            <span className="text-[9px] font-black text-amber-300 tracking-wider">NOCTY 🧸</span>
+          </div>
         </div>
 
-        {/* Speech Bubble */}
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold text-indigo-300 uppercase tracking-wider flex items-center gap-1">
-              <Sparkles className="w-3 h-3 text-amber-400" /> Nocty (Mascote)
-            </span>
-            <span className="text-[9px] text-indigo-200/70">(Toque para nova dica)</span>
+        {/* Comic Book Speech Bubble */}
+        <div
+          onClick={onNextQuote}
+          className="flex-1 bg-white text-zinc-900 border-4 border-amber-400 p-3 rounded-2xl shadow-2xl relative cursor-pointer hover:bg-amber-50 transition-colors mb-4 transform -rotate-1"
+          title="Toque para nova fala"
+        >
+          {/* Comic Tail pointer to left */}
+          <div className="absolute -left-3.5 bottom-6 w-0 h-0 border-t-[8px] border-t-transparent border-r-[14px] border-r-amber-400 border-b-[8px] border-b-transparent"></div>
+          <div className="absolute -left-2.5 bottom-6 w-0 h-0 border-t-[6px] border-t-transparent border-r-[12px] border-r-white border-b-[6px] border-b-transparent"></div>
+
+          <div className="flex items-center justify-between mb-0.5">
+            <span className="text-[10px] font-black text-amber-700 uppercase tracking-widest">Balão do Nocty</span>
+            <span className="text-[9px] text-zinc-400 font-bold">(Toque p/ ler mais)</span>
           </div>
-          <p className="text-xs text-white mt-0.5 leading-snug font-medium line-clamp-2 drop-shadow">
+          <p className="text-xs font-bold text-zinc-900 leading-tight">
             "{message}"
           </p>
         </div>
+
       </div>
     </div>
   );
