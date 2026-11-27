@@ -1370,46 +1370,21 @@ export default function Index() {
           {/* Die-Cut Sticker Nocty over-flowing top of menu */}
           <div
             onClick={cycleQuote}
-            className="relative w-20 h-24 cursor-pointer transform hover:scale-105 transition-transform group"
+            className="relative w-24 h-28 cursor-pointer transform hover:scale-105 transition-transform group"
             title="Toque no Nocty!"
           >
-            <div className="absolute inset-0 flex items-center justify-center filter drop-shadow-[0_-4px_12px_rgba(0,0,0,0.8)]">
-              <svg viewBox="0 0 100 110" className="w-full h-full overflow-visible">
-                <g>
-                  {/* Orelhas */}
-                  <circle cx="28" cy="36" r="14" fill="#92400e" />
-                  <circle cx="28" cy="36" r="8" fill="#fde68a" />
-                  <circle cx="72" cy="36" r="14" fill="#92400e" />
-                  <circle cx="72" cy="36" r="8" fill="#fde68a" />
-
-                  {/* Cabeça do Ursinho Bonachão */}
-                  <circle cx="50" cy="58" r="32" fill="#b45309" />
-
-                  {/* Gorro de Dormir com Pompom */}
-                  <path d="M 28 48 Q 50 12 82 28 Q 70 45 50 48 Z" fill="#6366f1" />
-                  <circle cx="85" cy="30" r="7" fill="#fde68a" />
-                  <path d="M 24 48 Q 50 55 76 48" fill="none" stroke="#e0e7ff" strokeWidth="5" strokeLinecap="round" />
-
-                  {/* Focinho fofinho */}
-                  <ellipse cx="50" cy="67" rx="15" ry="11" fill="#fde68a" />
-                  <ellipse cx="50" cy="63" rx="6" ry="4" fill="#451a03" />
-                  <path d="M 45 72 Q 50 77 55 72" fill="none" stroke="#451a03" strokeWidth="3" strokeLinecap="round" />
-
-                  {/* Olhos a dormir */}
-                  <path d="M 36 57 Q 41 62 46 57" fill="none" stroke="#451a03" strokeWidth="3.5" strokeLinecap="round" />
-                  <path d="M 54 57 Q 59 62 64 57" fill="none" stroke="#451a03" strokeWidth="3.5" strokeLinecap="round" />
-
-                  {/* Bochechas coradas */}
-                  <circle cx="34" cy="64" r="5" fill="#f43f5e" opacity="0.6" />
-                  <circle cx="66" cy="64" r="5" fill="#f43f5e" opacity="0.6" />
-                </g>
-              </svg>
+            <div className="absolute inset-0 flex items-center justify-center filter drop-shadow-[0_-4px_16px_rgba(0,0,0,0.9)]">
+              <img
+                src="/mascot-sticker.png"
+                alt="Nocty Mascot"
+                className="w-full h-full object-contain filter drop-shadow-[0_0_2px_rgba(255,255,255,0.9)]"
+              />
             </div>
 
             {mascotMood === 'snoring' && (
               <div className="absolute -top-3 right-1 z-50 flex space-x-1 pointer-events-none">
-                <span className="text-[10px] font-black text-amber-300 animate-bounce bg-black/80 px-1 py-0.2 rounded-full border border-amber-400">z</span>
-                <span className="text-xs font-black text-amber-200 animate-bounce delay-150 bg-black/80 px-1 py-0.2 rounded-full border border-amber-400">Z</span>
+                <span className="text-[10px] font-black text-amber-300 animate-bounce bg-black/80 px-1 py-0.2 rounded-full">z</span>
+                <span className="text-xs font-black text-amber-200 animate-bounce delay-150 bg-black/80 px-1 py-0.2 rounded-full">Z</span>
               </div>
             )}
           </div>
