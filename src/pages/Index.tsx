@@ -717,12 +717,6 @@ export default function Index() {
         </div>
       </header>
 
-      {/* STICKY FOREGROUND MASCOT WITH SPEECH BUBBLE */}
-      <StickyForegroundMascot 
-        mood={mascotMood} 
-        message={quotes[quoteIndex]} 
-        onNextQuote={cycleQuote} 
-      />
 
       {/* MAIN CONTAINER */}
       <main className="max-w-md mx-auto px-4 pt-2 space-y-4 relative z-10">
@@ -1313,51 +1307,126 @@ export default function Index() {
         </DialogContent>
       </Dialog>
 
-      {/* BOTTOM MOBILE NAVIGATION BAR */}
-      <nav className="fixed bottom-0 left-0 right-0 bg-black/90 backdrop-blur-xl border-t border-white/15 z-40 py-2 px-6">
-        <div className="max-w-md mx-auto flex justify-between items-center">
+      {/* BOTTOM MOBILE NAVIGATION BAR WITH OVERLAPPING CORNER NOCTY */}
+      <nav className="fixed bottom-0 left-0 right-0 bg-black/90 backdrop-blur-xl border-t border-white/15 z-40 py-2 px-4">
+        <div className="max-w-md mx-auto flex justify-between items-center pr-28">
           
-          <button 
+          <button
             onClick={() => setActiveTab("monitor")}
-            className={`flex flex-col items-center space-y-1 transition-colors ${
+            className={`flex flex-col items-center space-y-0.5 transition-colors ${
               activeTab === "monitor" ? 'text-[#6366f1]' : 'text-zinc-400 hover:text-white'
             }`}
           >
-            <Moon className="w-5 h-5" />
-            <span className="text-[10px] font-medium">Monitorizar</span>
+            <Moon className="w-4 h-4" />
+            <span className="text-[9px] font-medium">Monitor</span>
           </button>
 
-          <button 
+          <button
             onClick={() => setActiveTab("challenges")}
-            className={`flex flex-col items-center space-y-1 transition-colors ${
+            className={`flex flex-col items-center space-y-0.5 transition-colors ${
               activeTab === "challenges" ? 'text-[#6366f1]' : 'text-zinc-400 hover:text-white'
             }`}
           >
-            <Trophy className="w-5 h-5" />
-            <span className="text-[10px] font-medium">Desafios</span>
+            <Trophy className="w-4 h-4" />
+            <span className="text-[9px] font-medium">Desafios</span>
           </button>
 
-          <button 
+          <button
             onClick={() => setActiveTab("history")}
-            className={`flex flex-col items-center space-y-1 transition-colors ${
+            className={`flex flex-col items-center space-y-0.5 transition-colors ${
               activeTab === "history" ? 'text-[#6366f1]' : 'text-zinc-400 hover:text-white'
             }`}
           >
-            <HistoryIcon className="w-5 h-5" />
-            <span className="text-[10px] font-medium">Histórico</span>
+            <HistoryIcon className="w-4 h-4" />
+            <span className="text-[9px] font-medium">Histórico</span>
           </button>
 
-          <button 
+          <button
             onClick={() => setActiveTab("exercises")}
-            className={`flex flex-col items-center space-y-1 transition-colors ${
+            className={`flex flex-col items-center space-y-0.5 transition-colors ${
               activeTab === "exercises" ? 'text-[#6366f1]' : 'text-zinc-400 hover:text-white'
             }`}
           >
-            <Activity className="w-5 h-5" />
-            <span className="text-[10px] font-medium">Exercícios</span>
+            <Activity className="w-4 h-4" />
+            <span className="text-[9px] font-medium">Exercícios</span>
           </button>
 
         </div>
+
+        {/* BOTTOM RIGHT OVERLAPPING NOCTY STICKER WITH SPEECH BUBBLE */}
+        <div className="absolute right-3 bottom-1 z-50 flex items-end pointer-events-auto">
+          
+          {/* Mini Comic Bubble to the left of Nocty */}
+          <div
+            onClick={cycleQuote}
+            className="mr-1.5 mb-6 bg-white text-zinc-900 border-2 border-amber-400 p-2 rounded-xl shadow-2xl max-w-[160px] cursor-pointer hover:bg-amber-50 transform -rotate-2"
+            title="Toque para nova dica"
+          >
+            <p className="text-[10px] font-bold text-zinc-900 leading-tight line-clamp-2">
+              "{quotes[quoteIndex]}"
+            </p>
+          </div>
+
+          {/* Die-Cut Sticker Nocty over-flowing top of menu */}
+          <div
+            onClick={cycleQuote}
+            className="relative w-20 h-24 cursor-pointer transform hover:scale-105 transition-transform group"
+            title="Toque no Nocty!"
+          >
+            <div className="absolute inset-0 flex items-center justify-center filter drop-shadow-[0_-4px_12px_rgba(0,0,0,0.8)]">
+              <svg viewBox="0 0 100 110" className="w-full h-full overflow-visible">
+                <defs>
+                  <filter id="sticker-outline-corner" x="-20%" y="-20%" width="140%" height="140%">
+                    <feMorphology in="SourceAlpha" operator="dilate" radius="4" result="outer" />
+                    <feFlood floodColor="#ffffff" result="white" />
+                    <feComposite in="white" in2="outer" operator="in" result="outline" />
+                    <feMerge>
+                      <feMergeNode in="outline" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
+
+                <g filter="url(#sticker-outline-corner)">
+                  {/* Orelhas */}
+                  <circle cx="28" cy="36" r="14" fill="#92400e" />
+                  <circle cx="28" cy="36" r="8" fill="#fde68a" />
+                  <circle cx="72" cy="36" r="14" fill="#92400e" />
+                  <circle cx="72" cy="36" r="8" fill="#fde68a" />
+
+                  {/* Cabeça do Ursinho Bonachão */}
+                  <circle cx="50" cy="58" r="32" fill="#b45309" />
+
+                  {/* Gorro de Dormir com Pompom */}
+                  <path d="M 28 48 Q 50 12 82 28 Q 70 45 50 48 Z" fill="#6366f1" />
+                  <circle cx="85" cy="30" r="7" fill="#fde68a" />
+                  <path d="M 24 48 Q 50 55 76 48" fill="none" stroke="#e0e7ff" strokeWidth="5" strokeLinecap="round" />
+
+                  {/* Focinho fofinho */}
+                  <ellipse cx="50" cy="67" rx="15" ry="11" fill="#fde68a" />
+                  <ellipse cx="50" cy="63" rx="6" ry="4" fill="#451a03" />
+                  <path d="M 45 72 Q 50 77 55 72" fill="none" stroke="#451a03" strokeWidth="3" strokeLinecap="round" />
+
+                  {/* Olhos a dormir */}
+                  <path d="M 36 57 Q 41 62 46 57" fill="none" stroke="#451a03" strokeWidth="3.5" strokeLinecap="round" />
+                  <path d="M 54 57 Q 59 62 64 57" fill="none" stroke="#451a03" strokeWidth="3.5" strokeLinecap="round" />
+
+                  {/* Bochechas coradas */}
+                  <circle cx="34" cy="64" r="5" fill="#f43f5e" opacity="0.6" />
+                  <circle cx="66" cy="64" r="5" fill="#f43f5e" opacity="0.6" />
+                </g>
+              </svg>
+            </div>
+
+            {mood === 'snoring' && (
+              <div className="absolute -top-3 right-1 z-50 flex space-x-1 pointer-events-none">
+                <span className="text-[10px] font-black text-amber-300 animate-bounce bg-black/80 px-1 py-0.2 rounded-full border border-amber-400">z</span>
+                <span className="text-xs font-black text-amber-200 animate-bounce delay-150 bg-black/80 px-1 py-0.2 rounded-full border border-amber-400">Z</span>
+              </div>
+            )}
+          </div>
+        </div>
+
       </nav>
 
     </div>
