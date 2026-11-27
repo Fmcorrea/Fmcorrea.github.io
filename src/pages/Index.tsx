@@ -1359,7 +1359,7 @@ export default function Index() {
           {/* Mini Comic Bubble to the left of Nocty */}
           <div
             onClick={cycleQuote}
-            className="mr-1.5 mb-6 bg-white text-zinc-900 border-2 border-amber-400 p-2 rounded-xl shadow-2xl max-w-[160px] cursor-pointer hover:bg-amber-50 transform -rotate-2"
+            className="mr-1.5 mb-6 bg-white text-zinc-900 p-2 rounded-xl shadow-2xl max-w-[160px] cursor-pointer hover:bg-zinc-100 transform -rotate-2"
             title="Toque para nova dica"
           >
             <p className="text-[10px] font-bold text-zinc-900 leading-tight line-clamp-2">
@@ -1375,19 +1375,7 @@ export default function Index() {
           >
             <div className="absolute inset-0 flex items-center justify-center filter drop-shadow-[0_-4px_12px_rgba(0,0,0,0.8)]">
               <svg viewBox="0 0 100 110" className="w-full h-full overflow-visible">
-                <defs>
-                  <filter id="sticker-outline-corner" x="-20%" y="-20%" width="140%" height="140%">
-                    <feMorphology in="SourceAlpha" operator="dilate" radius="4" result="outer" />
-                    <feFlood floodColor="#ffffff" result="white" />
-                    <feComposite in="white" in2="outer" operator="in" result="outline" />
-                    <feMerge>
-                      <feMergeNode in="outline" />
-                      <feMergeNode in="SourceGraphic" />
-                    </feMerge>
-                  </filter>
-                </defs>
-
-                <g filter="url(#sticker-outline-corner)">
+                <g>
                   {/* Orelhas */}
                   <circle cx="28" cy="36" r="14" fill="#92400e" />
                   <circle cx="28" cy="36" r="8" fill="#fde68a" />
