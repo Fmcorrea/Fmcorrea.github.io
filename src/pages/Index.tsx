@@ -5,7 +5,7 @@ import {
   ChevronRight, Share2, Copy, Check, AlertTriangle, Info, Volume2, 
   Smile, RefreshCw, Plus, ArrowUpRight, FlameKindling, Zap, Lock, Unlock,
   HelpCircle, EyeOff, Radio, Smartphone, Clock, CheckCircle2, Star,
-  CloudMoon, Stars, Wand2, VolumeX, Volume1
+  CloudMoon, Stars, Wand2, VolumeX, Volume1, Image as ImageIcon
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
@@ -76,30 +76,34 @@ export interface ExerciseItem {
   xpReward: number;
 }
 
-type SleepTheme = "starry" | "aurora" | "midnight" | "nebula";
-
-const THEMES: Record<SleepTheme, { name: string; bgImage: string; overlay: string }> = {
-  starry: {
-    name: "Céu Estrelado",
-    bgImage: "https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=1920&auto=format&fit=crop",
-    overlay: "bg-[#060511]/85"
+// Lúdicos & Infantis fundos noturnos de alta qualidade (Unsplash URLs de ilustrações noturnas/fofas)
+const BG_SCENARIOS = [
+  {
+    id: "moon_bear",
+    name: "Ursinho na Lua",
+    url: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1200&auto=format&fit=crop"
   },
-  aurora: {
-    name: "Aurora Boreal",
-    bgImage: "https://images.unsplash.com/photo-1531306728370-e2ebd9d7bb99?q=80&w=1920&auto=format&fit=crop",
-    overlay: "bg-[#031114]/85"
+  {
+    id: "cosmic_dream",
+    name: "Sonho Cósmico",
+    url: "https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=1200&auto=format&fit=crop"
   },
-  midnight: {
-    name: "Nuvens da Madrugada",
-    bgImage: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1920&auto=format&fit=crop",
-    overlay: "bg-[#09090b]/85"
+  {
+    id: "starry_forest",
+    name: "Floresta Encantada",
+    url: "https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop"
   },
-  nebula: {
-    name: "Lua & Névoa",
-    bgImage: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=1920&auto=format&fit=crop",
-    overlay: "bg-[#100818]/85"
+  {
+    id: "sleepy_clouds",
+    name: "Nuvens de Algodão",
+    url: "https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=1200&auto=format&fit=crop"
+  },
+  {
+    id: "magical_night",
+    name: "Noite Mágica",
+    url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop"
   }
-};
+];
 
 const INITIAL_MISSIONS: Mission[] = [
   { id: "m1", title: "Completar 3 sessões de exercícios", description: "Fortaleça os músculos da garganta e palato mole.", rewardXp: 150, target: 3, progress: 1, completed: false },
@@ -184,11 +188,11 @@ const INITIAL_HISTORY: NightRecord[] = [
 // --- CUTE SLEEPING BEAR MASCOT COMPONENT ---
 function SleepyBearMascot({ mood, message, onNextQuote }: { mood: 'sleepy' | 'snoring' | 'alert' | 'celebrate' | 'workout', message: string, onNextQuote: () => void }) {
   return (
-    <div className="relative flex items-center space-x-3 bg-gradient-to-r from-indigo-950/60 via-purple-950/40 to-indigo-950/60 p-3.5 rounded-2xl border border-indigo-500/30 shadow-xl shadow-indigo-500/10">
+    <div className="relative flex items-center space-x-3 bg-black/60 backdrop-blur-md p-3.5 rounded-2xl border border-white/20 shadow-2xl">
       
       {/* Animated SVG Bear Mascot */}
       <div className="relative shrink-0 w-16 h-16 flex items-center justify-center">
-        <div className="absolute inset-0 bg-indigo-500/15 rounded-full blur-md animate-pulse"></div>
+        <div className="absolute inset-0 bg-indigo-500/20 rounded-full blur-md animate-pulse"></div>
         <svg viewBox="0 0 100 100" className="w-14 h-14 drop-shadow-md z-10 overflow-visible">
           {/* Bear Head Base */}
           <circle cx="50" cy="55" r="30" fill="#b45309" />
@@ -228,7 +232,6 @@ function SleepyBearMascot({ mood, message, onNextQuote }: { mood: 'sleepy' | 'sn
             <>
               <circle cx="41" cy="53" r="4" fill="#451a03" />
               <circle cx="59" cy="53" r="4" fill="#451a03" />
-              {/* Hands covering ears */}
               <circle cx="24" cy="55" r="7" fill="#b45309" />
               <circle cx="76" cy="55" r="7" fill="#b45309" />
             </>
@@ -253,12 +256,12 @@ function SleepyBearMascot({ mood, message, onNextQuote }: { mood: 'sleepy' | 'sn
       {/* Speech Bubble */}
       <div className="flex-1 min-w-0 cursor-pointer" onClick={onNextQuote}>
         <div className="flex items-center justify-between">
-          <span className="text-[10px] font-bold text-indigo-300 uppercase tracking-wider flex items-center gap-1">
+          <span className="text-[10px] font-bold text-indigo-200 uppercase tracking-wider flex items-center gap-1">
             <Sparkles className="w-3 h-3 text-amber-400" /> Nocty (Mascote)
           </span>
-          <span className="text-[9px] text-zinc-500 hover:text-zinc-300 transition-colors">(Toque para dica)</span>
+          <span className="text-[9px] text-zinc-400 hover:text-white transition-colors">(Toque para dica)</span>
         </div>
-        <p className="text-xs text-zinc-200 mt-0.5 leading-snug font-medium line-clamp-2">
+        <p className="text-xs text-white mt-0.5 leading-snug font-medium line-clamp-2 drop-shadow">
           "{message}"
         </p>
       </div>
@@ -270,7 +273,23 @@ function SleepyBearMascot({ mood, message, onNextQuote }: { mood: 'sleepy' | 'sn
 export default function Index() {
   const { toast } = useToast();
   const [activeTab, setActiveTab] = useState<string>("monitor");
-  const [currentTheme, setCurrentTheme] = useState<SleepTheme>("starry");
+
+  // Background random scenario changing automatically when user changes tab or clicks shuffle
+  const [currentBg, setCurrentBg] = useState(BG_SCENARIOS[0]);
+
+  // Whenever activeTab changes, pick a random background from BG_SCENARIOS
+  useEffect(() => {
+    const randomScenario = BG_SCENARIOS[Math.floor(Math.random() * BG_SCENARIOS.length)];
+    setCurrentBg(randomScenario);
+  }, [activeTab]);
+
+  const shuffleBackground = () => {
+    let newBg;
+    do {
+      newBg = BG_SCENARIOS[Math.floor(Math.random() * BG_SCENARIOS.length)];
+    } while (newBg.id === currentBg.id);
+    setCurrentBg(newBg);
+  };
 
   // Mascot quotes & moods
   const quotes = [
@@ -641,26 +660,18 @@ export default function Index() {
     );
   };
 
-  const currentThemeConfig = THEMES[currentTheme];
-
-  // Random theme on tab change
-  const handleTabChange = (tab: string) => {
-    setActiveTab(tab);
-    const themeKeys = Object.keys(THEMES) as SleepTheme[];
-    const randomKey = themeKeys[Math.floor(Math.random() * themeKeys.length)];
-    setCurrentTheme(randomKey);
-  };
-
   return (
-    <div className="min-h-screen text-[#f4f4f5] pb-24 font-sans antialiased selection:bg-[#6366f1]/30 selection:text-[#f4f4f5] relative overflow-hidden">
+    <div className="min-h-screen relative text-white pb-24 font-sans antialiased selection:bg-[#6366f1]/30 selection:text-white">
       
-      {/* Background Image with Night Theme Overlay */}
-      <div
-        className="fixed inset-0 z-0 bg-cover bg-center transition-all duration-700 pointer-events-none scale-105"
-        style={{ backgroundImage: `url('${currentThemeConfig.bgImage}')` }}
-      />
-      <div className={`fixed inset-0 z-0 ${currentThemeConfig.overlay} backdrop-blur-md transition-colors duration-700`} />
-      
+      {/* Dynamic Immersive Background Image with Dark Overlay */}
+      <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+        <div 
+          className="absolute inset-0 bg-cover bg-center transition-all duration-1000 scale-105 filter blur-[1px]"
+          style={{ backgroundImage: `url(${currentBg.url})` }}
+        ></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/80 to-black/90 backdrop-blur-[2px]"></div>
+      </div>
+
       {/* Dimmed Nightscreen Overlay */}
       {isDimmed && (
         <div 
@@ -679,7 +690,7 @@ export default function Index() {
       )}
 
       {/* HEADER */}
-      <header className="sticky top-0 z-40 bg-[#060511]/85 backdrop-blur-xl border-b border-indigo-500/20 px-4 py-3">
+      <header className="sticky top-0 z-40 bg-black/75 backdrop-blur-xl border-b border-white/10 px-4 py-3">
         <div className="max-w-md mx-auto flex items-center justify-between">
           <div className="flex items-center space-x-2.5">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#6366f1] to-violet-700 flex items-center justify-center shadow-lg shadow-[#6366f1]/30">
@@ -687,50 +698,32 @@ export default function Index() {
             </div>
             <div>
               <h1 className="text-lg font-bold tracking-tight text-white flex items-center gap-1.5">
-                Noctra <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-[#6366f1]/25 text-indigo-300 font-medium border border-[#6366f1]/40">Game</span>
+                Noctra <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-[#6366f1]/35 text-indigo-200 font-medium border border-indigo-400/40">Game</span>
               </h1>
               <p className="text-xs text-indigo-200/70 font-medium">Snore, no more.</p>
             </div>
           </div>
 
           <div className="flex items-center space-x-2">
-            <div className="flex items-center space-x-1 bg-[#161827] border border-indigo-500/20 px-2.5 py-1.5 rounded-full text-xs font-semibold text-amber-400 shadow-sm">
+            <button 
+              onClick={shuffleBackground}
+              title="Mudar cenário noturno"
+              className="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-indigo-200 transition-all flex items-center gap-1 text-xs"
+            >
+              <Wand2 className="w-3.5 h-3.5 text-amber-300" />
+              <span className="hidden sm:inline">{currentBg.name}</span>
+            </button>
+            <div className="flex items-center space-x-1 bg-black/50 border border-white/15 px-2.5 py-1.5 rounded-full text-xs font-semibold text-amber-400 shadow-sm">
               <Flame className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-              <span>{stats.streak} noites</span>
-            </div>
-            <div className="flex items-center space-x-1 bg-[#161827] border border-indigo-500/20 px-2.5 py-1.5 rounded-full text-xs font-semibold text-indigo-300 shadow-sm">
-              <Zap className="w-3.5 h-3.5 fill-indigo-400 text-indigo-400" />
-              <span>Nv. {stats.levelNumber}</span>
+              <span>{stats.streak}</span>
             </div>
           </div>
         </div>
       </header>
 
       {/* MAIN CONTAINER */}
-      <main className="max-w-md mx-auto px-4 pt-4 space-y-4">
+      <main className="max-w-md mx-auto px-4 pt-4 space-y-4 relative z-10">
         
-        {/* THEME SELECTOR & MASCOT CARD */}
-        <div className="flex items-center justify-between px-1">
-          <span className="text-xs font-medium text-indigo-200/80 flex items-center gap-1">
-            <CloudMoon className="w-3.5 h-3.5 text-indigo-400" /> Atmosfera:
-          </span>
-          <div className="flex gap-1.5">
-            {(Object.keys(THEMES) as SleepTheme[]).map((tKey) => (
-              <button
-                key={tKey}
-                onClick={() => setCurrentTheme(tKey)}
-                className={`text-[10px] px-2.5 py-1 rounded-full font-medium transition-all ${
-                  currentTheme === tKey 
-                    ? 'bg-[#6366f1] text-white shadow-md shadow-[#6366f1]/30 border border-indigo-400' 
-                    : 'bg-[#161827]/80 text-zinc-400 border border-indigo-500/20 hover:text-white'
-                }`}
-              >
-                {THEMES[tKey].name.split(" ")[0]}
-              </button>
-            ))}
-          </div>
-        </div>
-
         {/* Mascot Ursinho Dorminhoco */}
         <SleepyBearMascot 
           mood={mascotMood} 
@@ -743,11 +736,11 @@ export default function Index() {
           <div className="space-y-4 pb-6">
             
             {isMonitoring ? (
-              <Card className={`${currentThemeConfig.cardBg} border-indigo-500/50 shadow-2xl shadow-indigo-500/15 relative overflow-hidden`}>
+              <Card className="bg-black/75 backdrop-blur-2xl border-indigo-500/50 shadow-2xl shadow-indigo-500/20 relative overflow-hidden">
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-400 animate-pulse"></div>
                 <CardHeader className="pb-2">
                   <div className="flex justify-between items-center">
-                    <Badge variant="outline" className="border-indigo-500/40 text-indigo-300 bg-indigo-500/15 animate-pulse">
+                    <Badge variant="outline" className="border-indigo-400/50 text-indigo-300 bg-indigo-500/20 animate-pulse">
                       <Radio className="w-3 h-3 mr-1.5 animate-spin" /> Sessão Ativa
                     </Badge>
                     <Button 
@@ -770,12 +763,12 @@ export default function Index() {
                 </CardHeader>
                 <CardContent className="space-y-6">
                   
-                  <div className="bg-black/40 rounded-2xl p-4 border border-indigo-500/20 space-y-3">
-                    <div className="flex justify-between items-center text-xs text-indigo-200/80">
+                  <div className="bg-black/60 rounded-2xl p-4 border border-white/15 space-y-3">
+                    <div className="flex justify-between items-center text-xs text-indigo-200/90">
                       <span>Nível Sonoro Atual</span>
                       <span className="font-mono font-bold text-indigo-300 text-sm">{currentDb} dB</span>
                     </div>
-                    <div className="w-full bg-black/60 h-3 rounded-full overflow-hidden p-0.5 border border-indigo-500/20">
+                    <div className="w-full bg-black/80 h-3 rounded-full overflow-hidden p-0.5 border border-white/10">
                       <div 
                         className={`h-full rounded-full transition-all duration-150 ${
                           currentDb > sensitivityDb ? 'bg-amber-400 shadow-lg shadow-amber-400/50' : 'bg-indigo-500'
@@ -791,12 +784,12 @@ export default function Index() {
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
-                    <div className="bg-black/30 p-3 rounded-xl border border-indigo-500/20 text-center">
-                      <p className="text-xs text-indigo-200/70">Alertas Disparados</p>
+                    <div className="bg-black/50 p-3 rounded-xl border border-white/15 text-center">
+                      <p className="text-xs text-indigo-200/80">Alertas Disparados</p>
                       <p className="text-2xl font-bold font-mono text-white mt-1">{snoreEventsCount}</p>
                     </div>
-                    <div className="bg-black/30 p-3 rounded-xl border border-indigo-500/20 text-center">
-                      <p className="text-xs text-indigo-200/70">Cooldown Sonoro</p>
+                    <div className="bg-black/50 p-3 rounded-xl border border-white/15 text-center">
+                      <p className="text-xs text-indigo-200/80">Cooldown Sonoro</p>
                       <p className="text-2xl font-bold font-mono text-emerald-400 mt-1">Ativo (20s)</p>
                     </div>
                   </div>
@@ -804,7 +797,7 @@ export default function Index() {
                   <Button 
                     onClick={stopMonitoringSession}
                     variant="destructive"
-                    className="w-full py-6 text-base font-semibold shadow-xl shadow-red-500/25 rounded-xl bg-red-600 hover:bg-red-700"
+                    className="w-full py-6 text-base font-semibold shadow-xl shadow-red-500/30 rounded-xl bg-red-600 hover:bg-red-700"
                   >
                     <Square className="w-5 h-5 mr-2 fill-current" /> Parar Sessão & Guardar
                   </Button>
@@ -812,14 +805,14 @@ export default function Index() {
                 </CardContent>
               </Card>
             ) : (
-              <Card className={`${currentThemeConfig.cardBg} border-indigo-500/30 shadow-2xl overflow-hidden relative`}>
-                <div className="absolute top-0 right-0 w-48 h-48 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+              <Card className="bg-black/75 backdrop-blur-2xl border-white/15 shadow-2xl overflow-hidden relative">
+                <div className="absolute top-0 right-0 w-48 h-48 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"></div>
                 <CardHeader className="text-center pb-4 pt-6">
-                  <div className="mx-auto w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#6366f1] to-violet-600 flex items-center justify-center shadow-xl shadow-[#6366f1]/30 mb-3">
+                  <div className="mx-auto w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#6366f1] to-violet-600 flex items-center justify-center shadow-xl shadow-[#6366f1]/40 mb-3">
                     <Mic className="w-8 h-8 text-white" />
                   </div>
                   <CardTitle className="text-xl font-bold text-white">Arena Acústica de Sono</CardTitle>
-                  <CardDescription className="text-indigo-200/70 text-sm max-w-xs mx-auto">
+                  <CardDescription className="text-indigo-200/80 text-sm max-w-xs mx-auto">
                     Monitorize o sono em tempo real com biofeedback inteligente de frequências graves.
                   </CardDescription>
                 </CardHeader>
@@ -840,7 +833,7 @@ export default function Index() {
                             className={`text-xs px-3 py-1.5 rounded-full font-medium transition-all ${
                               isSelected 
                                 ? 'bg-[#6366f1] text-white shadow-md shadow-[#6366f1]/40 border border-indigo-400' 
-                                : 'bg-black/30 text-indigo-200/80 border border-indigo-500/20 hover:border-indigo-400'
+                                : 'bg-black/50 text-indigo-200/80 border border-white/15 hover:border-indigo-400'
                             }`}
                           >
                             {isSelected ? "✓ " : "+ "}{factor}
@@ -851,7 +844,7 @@ export default function Index() {
                   </div>
 
                   {/* Sensitivity Slider */}
-                  <div className="space-y-2 bg-black/40 p-4 rounded-xl border border-indigo-500/20">
+                  <div className="space-y-2 bg-black/60 p-4 rounded-xl border border-white/15">
                     <div className="flex justify-between items-center text-xs">
                       <span className="text-indigo-200/90 font-medium">Sensibilidade do Limiar (dB)</span>
                       <span className="font-mono text-indigo-300 font-bold">{sensitivityDb} dB</span>
@@ -871,7 +864,7 @@ export default function Index() {
                     </div>
                   </div>
 
-                  <div className="bg-indigo-950/40 border border-indigo-500/30 rounded-xl p-3 flex items-start space-x-3 text-xs text-indigo-200">
+                  <div className="bg-indigo-950/60 border border-indigo-500/30 rounded-xl p-3 flex items-start space-x-3 text-xs text-indigo-200">
                     <ShieldCheck className="w-5 h-5 text-indigo-400 shrink-0 mt-0.5" />
                     <div>
                       <span className="font-semibold text-white block mb-0.5">Privacidade Total Garantida</span>
@@ -881,7 +874,7 @@ export default function Index() {
 
                   <Button 
                     onClick={startMonitoringSession}
-                    className="w-full py-6 text-base font-semibold bg-gradient-to-r from-[#6366f1] to-violet-600 hover:from-[#5859e8] hover:to-violet-700 text-white shadow-xl shadow-[#6366f1]/30 rounded-xl transition-all transform active:scale-95"
+                    className="w-full py-6 text-base font-semibold bg-gradient-to-r from-[#6366f1] to-violet-600 hover:from-[#5859e8] hover:to-violet-700 text-white shadow-xl shadow-[#6366f1]/40 rounded-xl transition-all transform active:scale-95"
                   >
                     <Play className="w-5 h-5 mr-2 fill-current" /> Iniciar Sessão Noturna
                   </Button>
@@ -891,37 +884,37 @@ export default function Index() {
             )}
 
             {history.length > 0 && !isMonitoring && (
-              <Card className={`${currentThemeConfig.cardBg} border-indigo-500/20`}>
+              <Card className="bg-black/75 backdrop-blur-xl border-white/15">
                 <CardHeader className="pb-3">
                   <div className="flex justify-between items-center">
                     <CardTitle className="text-sm font-semibold text-indigo-200">Resumo da Última Noite</CardTitle>
-                    <Badge variant="secondary" className="bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                    <Badge variant="secondary" className="bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">
                       Score {history[0].snoreScore}/100
                     </Badge>
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   <div className="grid grid-cols-3 gap-2 text-center">
-                    <div className="bg-black/30 p-2.5 rounded-lg border border-indigo-500/20">
+                    <div className="bg-black/50 p-2.5 rounded-lg border border-white/10">
                       <p className="text-[10px] text-indigo-200/70">Duração</p>
                       <p className="text-sm font-bold font-mono text-white mt-0.5">
                         {Math.floor(history[0].durationMinutes / 60)}h {history[0].durationMinutes % 60}m
                       </p>
                     </div>
-                    <div className="bg-black/30 p-2.5 rounded-lg border border-indigo-500/20">
+                    <div className="bg-black/50 p-2.5 rounded-lg border border-white/10">
                       <p className="text-[10px] text-indigo-200/70">Alertas</p>
                       <p className="text-sm font-bold font-mono text-white mt-0.5">{history[0].snoreCount}</p>
                     </div>
-                    <div className="bg-black/30 p-2.5 rounded-lg border border-indigo-500/20">
+                    <div className="bg-black/50 p-2.5 rounded-lg border border-white/10">
                       <p className="text-[10px] text-indigo-200/70">XP Ganho</p>
                       <p className="text-sm font-bold font-mono text-indigo-300 mt-0.5">+{history[0].xpEarned}</p>
                     </div>
                   </div>
                   {history[0].factors.length > 0 && (
                     <div className="text-xs text-indigo-200/70 pt-1 flex items-center gap-1.5 flex-wrap">
-                      <span className="text-zinc-500">Fatores:</span>
+                      <span className="text-zinc-400">Fatores:</span>
                       {history[0].factors.map(f => (
-                        <span key={f} className="px-2 py-0.5 bg-black/40 border border-indigo-500/20 rounded-md text-indigo-200">{f}</span>
+                        <span key={f} className="px-2 py-0.5 bg-black/60 border border-white/15 rounded-md text-indigo-200">{f}</span>
                       ))}
                     </div>
                   )}
@@ -936,7 +929,7 @@ export default function Index() {
         {activeTab === "challenges" && (
           <div className="space-y-4 pb-6">
             
-            <div className="grid grid-cols-2 bg-[#161827] p-1 rounded-xl border border-indigo-500/20">
+            <div className="grid grid-cols-2 bg-black/60 backdrop-blur-md p-1 rounded-xl border border-white/15">
               <button
                 onClick={() => setCoupleTab("individual")}
                 className={`py-2 text-xs font-semibold rounded-lg transition-all ${
@@ -963,7 +956,7 @@ export default function Index() {
               <div className="space-y-4">
                 
                 {/* Level Card */}
-                <Card className={`${currentThemeConfig.cardBg} border-indigo-500/30 relative overflow-hidden`}>
+                <Card className="bg-black/75 backdrop-blur-xl border-white/15 relative overflow-hidden">
                   <div className="absolute top-0 right-0 p-6 opacity-10">
                     <Trophy className="w-24 h-24 text-amber-400" />
                   </div>
@@ -973,7 +966,7 @@ export default function Index() {
                         <p className="text-xs font-medium text-indigo-400 uppercase tracking-wider">Nível do Utilizador</p>
                         <CardTitle className="text-2xl font-bold text-white mt-1">{stats.level}</CardTitle>
                       </div>
-                      <Badge variant="outline" className="border-amber-500/40 text-amber-400 bg-amber-500/15">
+                      <Badge variant="outline" className="border-amber-500/40 text-amber-400 bg-amber-500/20">
                         Nível {stats.levelNumber}
                       </Badge>
                     </div>
@@ -984,13 +977,13 @@ export default function Index() {
                         <span className="text-indigo-200/70">Progresso XP</span>
                         <span className="font-mono font-semibold text-white">{stats.xp} / 2000 XP</span>
                       </div>
-                      <Progress value={(stats.xp % 1000) / 10} className="h-2 bg-black/40" />
+                      <Progress value={(stats.xp % 1000) / 10} className="h-2 bg-black/60" />
                     </div>
                   </CardContent>
                 </Card>
 
                 {/* Weekly Missions */}
-                <Card className={`${currentThemeConfig.cardBg} border-indigo-500/20`}>
+                <Card className="bg-black/75 backdrop-blur-xl border-white/15">
                   <CardHeader className="pb-3">
                     <CardTitle className="text-sm font-semibold text-white flex items-center gap-2">
                       <Sparkles className="w-4 h-4 text-indigo-400" /> Missões Semanais
@@ -999,13 +992,13 @@ export default function Index() {
                   </CardHeader>
                   <CardContent className="space-y-3">
                     {missions.map(m => (
-                      <div key={m.id} className="bg-black/30 p-3.5 rounded-xl border border-indigo-500/20 space-y-2">
+                      <div key={m.id} className="bg-black/50 p-3.5 rounded-xl border border-white/15 space-y-2">
                         <div className="flex justify-between items-start">
                           <div>
                             <p className="text-sm font-semibold text-white">{m.title}</p>
                             <p className="text-xs text-indigo-200/70 mt-0.5">{m.description}</p>
                           </div>
-                          <span className="text-xs font-bold font-mono text-indigo-300 bg-indigo-500/15 px-2 py-0.5 rounded-md border border-indigo-500/30">
+                          <span className="text-xs font-bold font-mono text-indigo-300 bg-indigo-500/20 px-2 py-0.5 rounded-md border border-indigo-400/40">
                             +{m.rewardXp} XP
                           </span>
                         </div>
@@ -1014,7 +1007,7 @@ export default function Index() {
                             <span>Progresso</span>
                             <span className="font-mono">{m.progress} / {m.target}</span>
                           </div>
-                          <Progress value={(m.progress / m.target) * 100} className="h-1.5 bg-black/40" />
+                          <Progress value={(m.progress / m.target) * 100} className="h-1.5 bg-black/60" />
                         </div>
                       </div>
                     ))}
@@ -1022,7 +1015,7 @@ export default function Index() {
                 </Card>
 
                 {/* Badges Gallery */}
-                <Card className={`${currentThemeConfig.cardBg} border-indigo-500/20`}>
+                <Card className="bg-black/75 backdrop-blur-xl border-white/15">
                   <CardHeader className="pb-3">
                     <CardTitle className="text-sm font-semibold text-white flex items-center gap-2">
                       <Award className="w-4 h-4 text-emerald-400" /> Galeria de Conquistas
@@ -1035,11 +1028,11 @@ export default function Index() {
                           key={b.id} 
                           className={`p-3 rounded-xl border flex items-center space-x-3 transition-all ${
                             b.unlocked 
-                              ? 'bg-black/40 border-indigo-500/30 text-white shadow-sm' 
-                              : 'bg-black/20 border-indigo-500/10 opacity-50 text-zinc-500'
+                              ? 'bg-black/60 border-white/15 text-white shadow-sm' 
+                              : 'bg-black/30 border-white/5 opacity-50 text-zinc-500'
                           }`}
                         >
-                          <div className="text-2xl p-2 rounded-lg bg-black/50 border border-indigo-500/20 shrink-0">
+                          <div className="text-2xl p-2 rounded-lg bg-black/60 border border-white/10 shrink-0">
                             {b.icon}
                           </div>
                           <div className="min-w-0">
@@ -1059,7 +1052,7 @@ export default function Index() {
             ) : (
               <div className="space-y-4">
                 
-                <Card className={`${currentThemeConfig.cardBg} border-indigo-500/20`}>
+                <Card className="bg-black/75 backdrop-blur-xl border-white/15">
                   <CardHeader className="pb-3">
                     <CardTitle className="text-base font-bold text-white flex items-center gap-2">
                       <Users className="w-5 h-5 text-indigo-400" /> Duelo do Casal Silencioso
@@ -1072,19 +1065,19 @@ export default function Index() {
                     
                     {couple.active ? (
                       <div className="space-y-4">
-                        <div className="bg-black/40 p-4 rounded-xl border border-indigo-500/20 space-y-3">
-                          <div className="flex justify-between items-center text-xs text-indigo-200/80">
+                        <div className="bg-black/50 p-4 rounded-xl border border-white/15 space-y-3">
+                          <div className="flex justify-between items-center text-xs text-indigo-200/90">
                             <span>Código de Conexão</span>
-                            <span className="font-mono text-white font-bold bg-black/60 px-2.5 py-1 rounded border border-indigo-500/30">{couple.code}</span>
+                            <span className="font-mono text-white font-bold bg-black/70 px-2.5 py-1 rounded border border-white/15">{couple.code}</span>
                           </div>
                           
                           <div className="grid grid-cols-2 gap-3 pt-2">
-                            <div className="bg-indigo-950/50 p-3 rounded-lg border border-indigo-500/30 text-center">
+                            <div className="bg-indigo-950/60 p-3 rounded-lg border border-indigo-500/40 text-center">
                               <p className="text-xs text-indigo-300 font-medium">Tu</p>
                               <p className="text-3xl font-mono font-bold text-white mt-1">{couple.myScore}</p>
                               <p className="text-[10px] text-indigo-200/70 mt-0.5">Snore Score Médio</p>
                             </div>
-                            <div className="bg-black/30 p-3 rounded-lg border border-indigo-500/20 text-center">
+                            <div className="bg-black/50 p-3 rounded-lg border border-white/15 text-center">
                               <p className="text-xs text-indigo-200/70 font-medium">{couple.partnerName}</p>
                               <p className="text-3xl font-mono font-bold text-white mt-1">{couple.partnerScore}</p>
                               <p className="text-[10px] text-indigo-200/70 mt-0.5">Snore Score Médio</p>
@@ -1092,12 +1085,12 @@ export default function Index() {
                           </div>
                         </div>
 
-                        <div className="bg-gradient-to-r from-amber-500/15 to-purple-500/15 border border-amber-500/30 rounded-xl p-4 space-y-2">
+                        <div className="bg-gradient-to-r from-amber-500/20 to-purple-500/20 border border-amber-500/40 rounded-xl p-4 space-y-2">
                           <div className="flex items-center gap-2 text-amber-400 font-semibold text-xs">
                             <Trophy className="w-4 h-4 shrink-0" /> Guardião do Silêncio (Última Noite)
                           </div>
                           <p className="text-sm font-medium text-white">{couple.guardianTitle}</p>
-                          <div className="pt-2 border-t border-amber-500/20 text-xs text-indigo-200/80 flex items-center justify-between">
+                          <div className="pt-2 border-t border-amber-500/30 text-xs text-indigo-200/90 flex items-center justify-between">
                             <span>Aposta Leve da Semana:</span>
                             <span className="font-medium text-amber-300">{couple.prizeSuggestion}</span>
                           </div>
@@ -1105,13 +1098,13 @@ export default function Index() {
                       </div>
                     ) : (
                       <form onSubmit={handleConnectCouple} className="space-y-3">
-                        <p className="text-xs text-indigo-200/80">Introduza o código do seu parceiro(a) para iniciar o duelo:</p>
+                        <p className="text-xs text-indigo-200/90">Introduza o código do seu parceiro(a) para iniciar o duelo:</p>
                         <div className="flex gap-2">
                           <Input 
                             placeholder="Ex: NOCTRA-4821"
                             value={coupleCodeInput}
                             onChange={(e) => setCoupleCodeInput(e.target.value)}
-                            className="bg-black/50 border-indigo-500/30 text-white font-mono uppercase"
+                            className="bg-black/60 border-white/20 text-white font-mono uppercase"
                           />
                           <Button type="submit" className="bg-[#6366f1] hover:bg-[#5859e8] text-white">Ligar</Button>
                         </div>
@@ -1138,24 +1131,24 @@ export default function Index() {
               <span className="text-xs text-indigo-200/70 font-mono">Últimos 7 dias</span>
             </div>
 
-            <Card className={`${currentThemeConfig.cardBg} border-indigo-500/20`}>
+            <Card className="bg-black/75 backdrop-blur-xl border-white/15">
               <CardHeader className="pb-3">
                 <CardTitle className="text-sm font-semibold text-white">Média de Snore Score</CardTitle>
                 <CardDescription className="text-xs text-indigo-200/70">Quanto mais alto, mais silenciosa foi a noite.</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 
-                <div className="h-40 flex items-end justify-between gap-2 pt-6 px-2 bg-black/40 rounded-xl border border-indigo-500/20">
+                <div className="h-40 flex items-end justify-between gap-2 pt-6 px-2 bg-black/60 rounded-xl border border-white/15">
                   {history.slice(0, 5).reverse().map((h) => (
                     <div key={h.id} className="flex-1 flex flex-col items-center gap-2 h-full justify-end">
-                      <span className="text-[10px] font-mono text-indigo-200/80">{h.snoreScore}</span>
+                      <span className="text-[10px] font-mono text-indigo-200/90">{h.snoreScore}</span>
                       <div 
                         className={`w-full rounded-t-md transition-all ${
-                          h.snoreScore >= 80 ? 'bg-emerald-500 shadow-lg shadow-emerald-500/30' : h.snoreScore >= 60 ? 'bg-indigo-500' : 'bg-amber-500'
+                          h.snoreScore >= 80 ? 'bg-emerald-500 shadow-lg shadow-emerald-500/40' : h.snoreScore >= 60 ? 'bg-indigo-500' : 'bg-amber-500'
                         }`}
                         style={{ height: `${h.snoreScore}%` }}
                       ></div>
-                      <span className="text-[10px] text-zinc-500 truncate max-w-[40px]">{h.date}</span>
+                      <span className="text-[10px] text-zinc-400 truncate max-w-[40px]">{h.date}</span>
                     </div>
                   ))}
                 </div>
@@ -1163,18 +1156,18 @@ export default function Index() {
                 <div className="space-y-2 pt-2">
                   <p className="text-xs font-semibold text-indigo-200">Registo Detalhado por Noite</p>
                   {history.map(item => (
-                    <div key={item.id} className="bg-black/30 p-3.5 rounded-xl border border-indigo-500/20 flex items-center justify-between">
+                    <div key={item.id} className="bg-black/50 p-3.5 rounded-xl border border-white/15 flex items-center justify-between">
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
                           <span className="text-xs font-bold text-white">{item.date}</span>
-                          <span className="text-[10px] px-2 py-0.5 rounded bg-black/50 text-indigo-200 font-mono border border-indigo-500/20">
+                          <span className="text-[10px] px-2 py-0.5 rounded bg-black/70 text-indigo-200 font-mono border border-white/15">
                             {Math.floor(item.durationMinutes / 60)}h {item.durationMinutes % 60}m
                           </span>
                         </div>
                         {item.factors.length > 0 && (
                           <div className="flex gap-1 flex-wrap">
                             {item.factors.map(f => (
-                              <span key={f} className="text-[10px] text-indigo-200/70 bg-black/50 px-1.5 py-0.5 rounded border border-indigo-500/10">{f}</span>
+                              <span key={f} className="text-[10px] text-indigo-200/70 bg-black/60 px-1.5 py-0.5 rounded border border-white/10">{f}</span>
                             ))}
                           </div>
                         )}
@@ -1182,12 +1175,12 @@ export default function Index() {
                       <div className="text-right">
                         <span className={`text-sm font-bold font-mono px-2.5 py-1 rounded-lg border ${
                           item.snoreScore >= 80 
-                            ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30' 
-                            : 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30'
+                            ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40' 
+                            : 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40'
                         }`}>
                           {item.snoreScore} / 100
                         </span>
-                        <p className="text-[10px] text-zinc-500 mt-1">{item.snoreCount} alertas</p>
+                        <p className="text-[10px] text-zinc-400 mt-1">{item.snoreCount} alertas</p>
                       </div>
                     </div>
                   ))}
@@ -1214,10 +1207,10 @@ export default function Index() {
             </p>
 
             {activeExercise ? (
-              <Card className={`${currentThemeConfig.cardBg} border-indigo-500/50 shadow-2xl relative overflow-hidden`}>
+              <Card className="bg-black/75 backdrop-blur-xl border-indigo-500/50 shadow-2xl relative overflow-hidden">
                 <div className="absolute top-0 left-0 right-0 h-1 bg-[#6366f1] animate-pulse"></div>
                 <CardHeader className="text-center pb-2">
-                  <Badge variant="outline" className="border-indigo-500/40 text-indigo-300 bg-indigo-500/15 w-fit mx-auto mb-2">
+                  <Badge variant="outline" className="border-indigo-400/50 text-indigo-300 bg-indigo-500/20 w-fit mx-auto mb-2">
                     {activeExercise.category}
                   </Badge>
                   <CardTitle className="text-xl font-bold text-white">{activeExercise.title}</CardTitle>
@@ -1225,11 +1218,11 @@ export default function Index() {
                 </CardHeader>
                 <CardContent className="space-y-6 text-center">
                   
-                  <div className="w-32 h-32 mx-auto rounded-full bg-indigo-950/60 border-4 border-indigo-500/40 flex items-center justify-center shadow-xl shadow-indigo-500/20">
+                  <div className="w-32 h-32 mx-auto rounded-full bg-indigo-950/70 border-4 border-indigo-400/40 flex items-center justify-center shadow-2xl shadow-indigo-500/30">
                     <span className="text-4xl font-mono font-bold text-white">{exerciseTimeLeft}s</span>
                   </div>
 
-                  <div className="bg-black/40 p-4 rounded-xl border border-indigo-500/20 text-left space-y-2">
+                  <div className="bg-black/60 p-4 rounded-xl border border-white/15 text-left space-y-2">
                     <p className="text-xs font-semibold text-indigo-300">Instruções do Nocty:</p>
                     <ul className="text-xs text-indigo-200/90 space-y-1.5 list-disc pl-4">
                       {activeExercise.instructions.map((ins, idx) => (
@@ -1242,7 +1235,7 @@ export default function Index() {
                     <Button 
                       onClick={stopExercise}
                       variant="outline"
-                      className="flex-1 bg-black/40 border-indigo-500/30 text-indigo-200 hover:text-white"
+                      className="flex-1 bg-black/50 border-white/20 text-indigo-200 hover:text-white"
                     >
                       Terminar
                     </Button>
@@ -1253,14 +1246,14 @@ export default function Index() {
             ) : (
               <div className="space-y-3">
                 {EXERCISES_LIST.map(ex => (
-                  <Card key={ex.id} className={`${currentThemeConfig.cardBg} border-indigo-500/20 hover:border-indigo-500/40 transition-all`}>
+                  <Card key={ex.id} className="bg-black/75 backdrop-blur-xl border-white/15 hover:border-indigo-400/50 transition-all">
                     <CardContent className="p-4 flex items-center justify-between">
                       <div className="space-y-1 pr-3">
                         <div className="flex items-center gap-2">
-                          <span className="text-[10px] px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 font-medium">
+                          <span className="text-[10px] px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-400/40 font-medium">
                             {ex.category}
                           </span>
-                          <span className="text-[10px] text-zinc-400 font-mono">⏱️ {ex.durationSec}s</span>
+                          <span className="text-[10px] text-zinc-300 font-mono">⏱️ {ex.durationSec}s</span>
                         </div>
                         <h3 className="text-sm font-bold text-white">{ex.title}</h3>
                         <p className="text-xs text-indigo-200/70 line-clamp-1">{ex.description}</p>
@@ -1268,7 +1261,7 @@ export default function Index() {
                       <Button 
                         onClick={() => startExercise(ex)}
                         size="sm"
-                        className="bg-[#6366f1] hover:bg-[#5859e8] text-white shrink-0 shadow-md shadow-[#6366f1]/30"
+                        className="bg-[#6366f1] hover:bg-[#5859e8] text-white shrink-0 shadow-md shadow-[#6366f1]/40"
                       >
                         <Play className="w-3.5 h-3.5 fill-current mr-1" /> +{ex.xpReward} XP
                       </Button>
@@ -1282,8 +1275,8 @@ export default function Index() {
         )}
 
         {/* LEGAL DISCLAIMER FOOTER */}
-        <div className="mt-8 pt-4 border-t border-indigo-500/10 text-center text-[11px] text-zinc-500 space-y-1">
-          <p className="font-medium text-indigo-200/60">Aviso Legal Noctra</p>
+        <div className="mt-8 pt-4 border-t border-white/10 text-center text-[11px] text-zinc-400 space-y-1">
+          <p className="font-medium text-indigo-200/80">Aviso Legal Noctra</p>
           <p>O Noctra é uma ferramenta de bem-estar e gamificação do sono. Não substitui diagnóstico ou avaliação médica para apneia do sono.</p>
         </div>
 
@@ -1291,40 +1284,40 @@ export default function Index() {
 
       {/* SUMMARY MODAL */}
       <Dialog open={showSummaryModal} onOpenChange={setShowSummaryModal}>
-        <DialogContent className="bg-[#111322] border-indigo-500/30 text-white max-w-sm rounded-2xl shadow-2xl">
+        <DialogContent className="bg-black/90 backdrop-blur-2xl border-white/20 text-white max-w-sm rounded-2xl shadow-2xl">
           <DialogHeader className="text-center">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-600 flex items-center justify-center mx-auto mb-2 shadow-lg shadow-emerald-500/30">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-600 flex items-center justify-center mx-auto mb-2 shadow-lg shadow-emerald-500/40">
               <CheckCircle2 className="w-6 h-6 text-white" />
             </div>
             <DialogTitle className="text-xl font-bold">Noctra Night Card</DialogTitle>
-            <DialogDescription className="text-indigo-200/70 text-xs">
+            <DialogDescription className="text-indigo-200/80 text-xs">
               Resumo oficial da sua sessão bioacústica
             </DialogDescription>
           </DialogHeader>
 
           {lastNightSummary && (
             <div className="space-y-4 py-2">
-              <div className="bg-black/40 p-4 rounded-xl border border-indigo-500/20 text-center space-y-1">
-                <p className="text-xs text-indigo-200/70">Snore Score Geral</p>
-                <p className="text-4xl font-mono font-bold text-emerald-400">{lastNightSummary.snoreScore} <span className="text-xs text-zinc-500">/ 100</span></p>
-                <p className="text-[11px] text-indigo-200/80 pt-1">
+              <div className="bg-black/60 p-4 rounded-xl border border-white/15 text-center space-y-1">
+                <p className="text-xs text-indigo-200/80">Snore Score Geral</p>
+                <p className="text-4xl font-mono font-bold text-emerald-400">{lastNightSummary.snoreScore} <span className="text-xs text-zinc-400">/ 100</span></p>
+                <p className="text-[11px] text-indigo-200/90 pt-1">
                   {lastNightSummary.snoreScore >= 80 ? "✨ Noite excelente e tranquila!" : "💤 Bom descanso, continue os exercícios miofuncionais."}
                 </p>
               </div>
 
               <div className="grid grid-cols-3 gap-2 text-center">
-                <div className="bg-black/30 p-2.5 rounded-lg border border-indigo-500/20">
-                  <p className="text-[10px] text-indigo-200/70">Duração</p>
+                <div className="bg-black/50 p-2.5 rounded-lg border border-white/15">
+                  <p className="text-[10px] text-indigo-200/80">Duração</p>
                   <p className="text-xs font-bold font-mono text-white mt-0.5">
                     {Math.floor(lastNightSummary.durationMinutes / 60)}h {lastNightSummary.durationMinutes % 60}m
                   </p>
                 </div>
-                <div className="bg-black/30 p-2.5 rounded-lg border border-indigo-500/20">
-                  <p className="text-[10px] text-indigo-200/70">Alertas</p>
+                <div className="bg-black/50 p-2.5 rounded-lg border border-white/15">
+                  <p className="text-[10px] text-indigo-200/80">Alertas</p>
                   <p className="text-xs font-bold font-mono text-white mt-0.5">{lastNightSummary.snoreCount}</p>
                 </div>
-                <div className="bg-black/30 p-2.5 rounded-lg border border-indigo-500/20">
-                  <p className="text-[10px] text-indigo-200/70">XP Ganho</p>
+                <div className="bg-black/50 p-2.5 rounded-lg border border-white/15">
+                  <p className="text-[10px] text-indigo-200/80">XP Ganho</p>
                   <p className="text-xs font-bold font-mono text-indigo-300 mt-0.5">+{lastNightSummary.xpEarned}</p>
                 </div>
               </div>
@@ -1334,7 +1327,7 @@ export default function Index() {
           <DialogFooter className="flex gap-2 sm:justify-between">
             <Button 
               variant="outline" 
-              className="flex-1 bg-black/40 border-indigo-500/30 text-indigo-200 hover:text-white"
+              className="flex-1 bg-black/60 border-white/20 text-indigo-200 hover:text-white"
               onClick={() => {
                 const text = `🌙 Noctra Night Card\nSnore Score: ${lastNightSummary?.snoreScore}/100\nAlertas: ${lastNightSummary?.snoreCount}\nXP Ganho: +${lastNightSummary?.xpEarned}\nSnore, no more!`;
                 navigator.clipboard.writeText(text);
@@ -1344,7 +1337,7 @@ export default function Index() {
               <Copy className="w-4 h-4 mr-2" /> Copiar Resumo
             </Button>
             <Button 
-              className="flex-1 bg-[#6366f1] hover:bg-[#5859e8] text-white shadow-lg shadow-[#6366f1]/30"
+              className="flex-1 bg-[#6366f1] hover:bg-[#5859e8] text-white shadow-lg shadow-[#6366f1]/40"
               onClick={() => setShowSummaryModal(false)}
             >
               Concluir
@@ -1354,43 +1347,43 @@ export default function Index() {
       </Dialog>
 
       {/* BOTTOM MOBILE NAVIGATION BAR */}
-      <nav className="fixed bottom-0 left-0 right-0 bg-[#060511]/90 backdrop-blur-xl border-t border-indigo-500/20 z-40 py-2 px-6">
+      <nav className="fixed bottom-0 left-0 right-0 bg-black/85 backdrop-blur-xl border-t border-white/15 z-40 py-2 px-6">
         <div className="max-w-md mx-auto flex justify-between items-center">
           
-          <button
-            onClick={() => handleTabChange("monitor")}
+          <button 
+            onClick={() => setActiveTab("monitor")}
             className={`flex flex-col items-center space-y-1 transition-colors ${
-              activeTab === "monitor" ? 'text-[#6366f1]' : 'text-zinc-500 hover:text-indigo-200/70'
+              activeTab === "monitor" ? 'text-[#6366f1]' : 'text-zinc-400 hover:text-white'
             }`}
           >
             <Moon className="w-5 h-5" />
             <span className="text-[10px] font-medium">Monitorizar</span>
           </button>
 
-          <button
-            onClick={() => handleTabChange("challenges")}
+          <button 
+            onClick={() => setActiveTab("challenges")}
             className={`flex flex-col items-center space-y-1 transition-colors ${
-              activeTab === "challenges" ? 'text-[#6366f1]' : 'text-zinc-500 hover:text-indigo-200/70'
+              activeTab === "challenges" ? 'text-[#6366f1]' : 'text-zinc-400 hover:text-white'
             }`}
           >
             <Trophy className="w-5 h-5" />
             <span className="text-[10px] font-medium">Desafios</span>
           </button>
 
-          <button
-            onClick={() => handleTabChange("history")}
+          <button 
+            onClick={() => setActiveTab("history")}
             className={`flex flex-col items-center space-y-1 transition-colors ${
-              activeTab === "history" ? 'text-[#6366f1]' : 'text-zinc-500 hover:text-zinc-300'
+              activeTab === "history" ? 'text-[#6366f1]' : 'text-zinc-400 hover:text-white'
             }`}
           >
             <HistoryIcon className="w-5 h-5" />
             <span className="text-[10px] font-medium">Histórico</span>
           </button>
 
-          <button
-            onClick={() => handleTabChange("exercises")}
+          <button 
+            onClick={() => setActiveTab("exercises")}
             className={`flex flex-col items-center space-y-1 transition-colors ${
-              activeTab === "exercises" ? 'text-[#6366f1]' : 'text-zinc-500 hover:text-zinc-300'
+              activeTab === "exercises" ? 'text-[#6366f1]' : 'text-zinc-400 hover:text-white'
             }`}
           >
             <Activity className="w-5 h-5" />
