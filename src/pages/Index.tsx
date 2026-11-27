@@ -76,32 +76,22 @@ export interface ExerciseItem {
   xpReward: number;
 }
 
-// Lúdicos & Infantis fundos noturnos
+// Lúdicos & Infantis fundos noturnos em estilo desenho animado
 const BG_SCENARIOS = [
   {
     id: "moon_bear",
     name: "Ursinho na Lua",
-    url: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1200&auto=format&fit=crop"
+    url: "/cartoon-bg-1.png"
   },
   {
     id: "cosmic_dream",
-    name: "Sonho Cósmico",
-    url: "https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=1200&auto=format&fit=crop"
+    name: "Noite Mágica Estrelada",
+    url: "/cartoon-bg-2.png"
   },
   {
     id: "starry_forest",
     name: "Floresta Encantada",
     url: "https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop"
-  },
-  {
-    id: "sleepy_clouds",
-    name: "Nuvens de Algodão",
-    url: "https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=1200&auto=format&fit=crop"
-  },
-  {
-    id: "magical_night",
-    name: "Noite Mágica",
-    url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop"
   }
 ];
 
@@ -185,76 +175,37 @@ const INITIAL_HISTORY: NightRecord[] = [
   { id: "h5", date: "Há 5 dias", durationMinutes: 450, snoreScore: 82, snoreCount: 8, avgVolumeDb: 41, xpEarned: 160, factors: [] },
 ];
 
-// --- STICKY FOREGROUND MASCOT COMPONENT ---
+// --- STICKY FOREGROUND STICKER MASCOT COMPONENT ---
 function StickyForegroundMascot({ mood, message, onNextQuote }: { mood: 'sleepy' | 'snoring' | 'alert' | 'celebrate' | 'workout', message: string, onNextQuote: () => void }) {
   return (
     <div className="sticky top-16 z-30 max-w-md mx-auto px-4 pt-3 pb-2 pointer-events-none">
-      <div 
+      <div
         onClick={onNextQuote}
-        className="pointer-events-auto bg-black/85 backdrop-blur-xl border-2 border-indigo-400/60 p-3 rounded-2xl shadow-2xl shadow-indigo-500/30 flex items-center space-x-3 cursor-pointer hover:border-indigo-300 transition-all transform hover:scale-[1.01]"
+        className="pointer-events-auto bg-black/85 backdrop-blur-2xl border-2 border-indigo-400/60 p-3 rounded-3xl shadow-2xl shadow-indigo-500/30 flex items-center space-x-3 cursor-pointer hover:border-indigo-300 transition-all transform hover:scale-[1.01] relative group"
         title="Toque no Nocty para nova dica"
       >
-        {/* Animated SVG Bear Mascot */}
-        <div className="relative shrink-0 w-14 h-14 flex items-center justify-center">
+        {/* Sticker style cutout glowing badge */}
+        <div className="absolute -top-3 -left-2 bg-gradient-to-r from-amber-400 to-amber-500 text-black text-[9px] font-black px-2 py-0.5 rounded-full shadow-md uppercase tracking-wider border border-white/40">
+          Sticker
+        </div>
+
+        {/* Real Cartoon Mascot Image Sticker */}
+        <div className="relative shrink-0 w-16 h-16 flex items-center justify-center">
           <div className="absolute inset-0 bg-indigo-500/30 rounded-full blur-md animate-pulse"></div>
-          <svg viewBox="0 0 100 100" className="w-13 h-13 drop-shadow-lg z-10 overflow-visible">
-            {/* Bear Head Base */}
-            <circle cx="50" cy="55" r="30" fill="#b45309" />
-            {/* Ears */}
-            <circle cx="30" cy="36" r="11" fill="#92400e" />
-            <circle cx="30" cy="36" r="6" fill="#fde68a" />
-            <circle cx="70" cy="36" r="11" fill="#92400e" />
-            <circle cx="70" cy="36" r="6" fill="#fde68a" />
-            
-            {/* Sleeping Nightcap */}
-            <path d="M 35 32 Q 50 10 75 18 Q 65 30 50 35 Z" fill="#6366f1" />
-            <circle cx="78" cy="19" r="6" fill="#fde68a" />
-            <path d="M 30 36 Q 50 42 70 36" fill="none" stroke="#e0e7ff" strokeWidth="4" strokeLinecap="round" />
-
-            {/* Muzzle */}
-            <ellipse cx="50" cy="63" rx="14" ry="10" fill="#fde68a" />
-            <ellipse cx="50" cy="59" rx="5" ry="3" fill="#451a03" />
-            <path d="M 46 67 Q 50 71 54 67" fill="none" stroke="#451a03" strokeWidth="2.5" strokeLinecap="round" />
-
-            {/* Eyes based on mood */}
-            {mood === 'sleepy' && (
-              <>
-                <path d="M 36 53 Q 41 57 46 53" fill="none" stroke="#451a03" strokeWidth="3" strokeLinecap="round" />
-                <path d="M 54 53 Q 59 57 64 53" fill="none" stroke="#451a03" strokeWidth="3" strokeLinecap="round" />
-              </>
-            )}
-            {mood === 'snoring' && (
-              <>
-                <text x="34" y="55" fontSize="12" fill="#fde68a" fontFamily="monospace" fontWeight="bold">◡</text>
-                <text x="54" y="55" fontSize="12" fill="#fde68a" fontFamily="monospace" fontWeight="bold">◡</text>
-                {/* Floating zZz */}
-                <text x="75" y="28" fontSize="11" fill="#a5b4fc" fontFamily="sans-serif" fontWeight="bold" className="animate-bounce">z</text>
-                <text x="83" y="18" fontSize="13" fill="#818cf8" fontFamily="sans-serif" fontWeight="bold">Z</text>
-              </>
-            )}
-            {mood === 'alert' && (
-              <>
-                <circle cx="41" cy="53" r="4" fill="#451a03" />
-                <circle cx="59" cy="53" r="4" fill="#451a03" />
-                <circle cx="24" cy="55" r="7" fill="#b45309" />
-                <circle cx="76" cy="55" r="7" fill="#b45309" />
-              </>
-            )}
-            {mood === 'celebrate' && (
-              <>
-                <path d="M 36 51 Q 41 47 46 51" fill="none" stroke="#451a03" strokeWidth="3" strokeLinecap="round" />
-                <path d="M 54 51 Q 59 47 64 51" fill="none" stroke="#451a03" strokeWidth="3" strokeLinecap="round" />
-                <text x="75" y="25" fontSize="16" fill="#fbbf24">✨</text>
-              </>
-            )}
-            {mood === 'workout' && (
-              <>
-                <circle cx="41" cy="53" r="4" fill="#451a03" />
-                <circle cx="59" cy="53" r="4" fill="#451a03" />
-                <text x="75" y="30" fontSize="14" fill="#34d399">💪</text>
-              </>
-            )}
-          </svg>
+          <div className="w-16 h-16 rounded-2xl overflow-hidden border-2 border-white/30 shadow-xl bg-indigo-950 flex items-center justify-center relative z-10 transform group-hover:rotate-3 transition-transform">
+            <img
+              src="/mascot-sticker.png"
+              alt="Nocty Mascot Sticker"
+              className="w-full h-full object-cover filter contrast-110"
+            />
+          </div>
+          {/* Floating Zzz for snoring */}
+          {mood === 'snoring' && (
+            <div className="absolute -top-2 right-0 z-20 flex space-x-0.5 pointer-events-none">
+              <span className="text-[10px] text-indigo-200 font-extrabold animate-bounce">z</span>
+              <span className="text-xs text-indigo-300 font-extrabold animate-bounce delay-100">Z</span>
+            </div>
+          )}
         </div>
 
         {/* Speech Bubble */}
