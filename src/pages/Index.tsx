@@ -76,22 +76,22 @@ export interface ExerciseItem {
   xpReward: number;
 }
 
-// Lúdicos & Infantis fundos noturnos em estilo desenho animado
+// Lúdicos & Infantis fundos noturnos com o mascote oficial
 const BG_SCENARIOS = [
   {
-    id: "moon_bear",
-    name: "Ursinho na Lua",
-    url: "/cartoon-bg-1.png"
-  },
-  {
-    id: "cosmic_dream",
-    name: "Noite Mágica Estrelada",
-    url: "/cartoon-bg-2.png"
+    id: "mascot_sticker_bg",
+    name: "Nocty Estrelado",
+    url: "/mascot-sticker.png"
   },
   {
     id: "starry_forest",
     name: "Floresta Encantada",
     url: "https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop"
+  },
+  {
+    id: "cosmic_dream",
+    name: "Noite Mágica",
+    url: "/cartoon-bg-2.png"
   }
 ];
 
