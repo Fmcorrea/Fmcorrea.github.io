@@ -1,12 +1,13 @@
 import React, { useState, useEffect, useRef } from "react";
-import { 
-  Moon, Mic, MicOff, Flame, Award, Trophy, Users, History as HistoryIcon, 
-  Activity, Play, Square, Settings, ShieldCheck, Heart, Sparkles, 
-  ChevronRight, Share2, Copy, Check, AlertTriangle, Info, Volume2, 
+import {
+  Moon, Mic, MicOff, Flame, Award, Trophy, Users, History as HistoryIcon,
+  Activity, Play, Square, Settings, ShieldCheck, Heart, Sparkles,
+  ChevronRight, Share2, Copy, Check, AlertTriangle, Info, Volume2,
   Smile, RefreshCw, Plus, ArrowUpRight, FlameKindling, Zap, Lock, Unlock,
   HelpCircle, EyeOff, Radio, Smartphone, Clock, CheckCircle2, Star,
   CloudMoon, Stars, Wand2, VolumeX, Volume1, Image as ImageIcon
 } from "lucide-react";
+import { MascotSticker } from "@/components/MascotSticker";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -1359,7 +1360,7 @@ export default function Index() {
           {/* Mini Comic Bubble to the left of Nocty */}
           <div
             onClick={cycleQuote}
-            className="mr-1.5 mb-6 bg-white text-zinc-900 p-2 rounded-xl shadow-2xl max-w-[160px] cursor-pointer hover:bg-zinc-100 transform -rotate-2"
+            className="mr-1.5 mb-8 bg-white text-zinc-900 p-2.5 rounded-2xl shadow-2xl max-w-[160px] cursor-pointer hover:bg-amber-50 transform -rotate-2 border-2 border-indigo-400"
             title="Toque para nova dica"
           >
             <p className="text-[10px] font-bold text-zinc-900 leading-tight line-clamp-2">
@@ -1367,24 +1368,18 @@ export default function Index() {
             </p>
           </div>
 
-          {/* Die-Cut Sticker Nocty over-flowing top of menu */}
+          {/* Die-Cut Sticker Nocty over-flowing top of menu matching reference */}
           <div
             onClick={cycleQuote}
-            className="relative w-24 h-28 cursor-pointer transform hover:scale-105 transition-transform group"
+            className="cursor-pointer transform hover:scale-105 transition-transform group"
             title="Toque no Nocty!"
           >
-            <div className="absolute inset-0 flex items-center justify-center filter drop-shadow-[0_-4px_16px_rgba(0,0,0,0.9)]">
-              <img
-                src="/mascot-sticker.png"
-                alt="Nocty Mascot"
-                className="w-full h-full object-contain filter drop-shadow-[0_0_2px_rgba(255,255,255,0.9)]"
-              />
-            </div>
+            <MascotSticker size="normal" />
 
             {mascotMood === 'snoring' && (
-              <div className="absolute -top-3 right-1 z-50 flex space-x-1 pointer-events-none">
-                <span className="text-[10px] font-black text-amber-300 animate-bounce bg-black/80 px-1 py-0.2 rounded-full">z</span>
-                <span className="text-xs font-black text-amber-200 animate-bounce delay-150 bg-black/80 px-1 py-0.2 rounded-full">Z</span>
+              <div className="absolute -top-3 right-2 z-50 flex space-x-1 pointer-events-none">
+                <span className="text-[10px] font-black text-amber-300 animate-bounce bg-black/80 px-1.5 py-0.5 rounded-full border border-amber-400">z</span>
+                <span className="text-xs font-black text-amber-200 animate-bounce delay-150 bg-black/80 px-1.5 py-0.5 rounded-full border border-amber-400">Z</span>
               </div>
             )}
           </div>
