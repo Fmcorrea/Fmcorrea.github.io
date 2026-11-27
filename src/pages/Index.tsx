@@ -195,19 +195,45 @@ export default function Index() {
     setCurrentBg(newBg);
   };
 
-  const quotes = [
-    "Dormir bem é a chave para conquistar o dia seguinte! Estou a vigiar o teu sono.",
-    "Lembra-te: evitar jantares pesados ajuda a manter as vias aéreas livres de ressonar.",
-    "Já fizeste os teus exercícios miofuncionais hoje? Ganha XP extra!",
-    "Se o ruído aumentar à noite, dou um toque suave para ajustares a postura.",
-    "O teu Streak está incrível! Continua assim, mestre do silêncio.",
-    "Um quarto fresco e escuro é o paraíso para um sono profundo sem ressonar."
-  ];
+  // Frases do mascote específicas por aba / ecrã
+  const tabQuotes: Record<string, string[]> = {
+    monitor: [
+      "Pronto para uma noite silenciosa? Inicia a sessão e eu vigio o teu sono!",
+      "Lembra-te: evitar jantares pesados ajuda a manter as vias aéreas livres de ressonar.",
+      "Se o ruído aumentar à noite, dou um toque suave para ajustares a postura.",
+      "Um quarto fresco e escuro é o paraíso para um sono profundo sem ressonar."
+    ],
+    challenges: [
+      "O teu Streak está incrível! Completa as missões semanais para ganhar mais XP.",
+      "Desafia alguém no Duelo de Casal e mostra quem é o mestre do silêncio!",
+      "Conquista novos emblemas mantendo a consistência todas as noites."
+    ],
+    history: [
+      "Vê o teu progresso ao longo dos dias! Cada noite conta para a tua evolução.",
+      "Manter o Snore Score acima de 80 é o objetivo de um verdadeiro Guardião!",
+      "Analisa quais os fatores noturnos que mais afetam o teu descanso."
+    ],
+    exercises: [
+      "Já fizeste os teus exercícios miofuncionais hoje? Fortalece a garganta!",
+      "60 segundos por exercício são suficientes para tonificar os músculos do palato.",
+      "A prática diária de exercícios reduz drasticamente a vibração ao dormir!"
+    ]
+  };
+
   const [quoteIndex, setQuoteIndex] = useState(0);
 
+  // Mudar automaticamente a frase quando o utilizador muda de ecrã/aba
+  useEffect(() => {
+    setQuoteIndex(0);
+  }, [activeTab]);
+
   const cycleQuote = () => {
-    setQuoteIndex((prev) => (prev + 1) % quotes.length);
+    const currentList = tabQuotes[activeTab] || tabQuotes.monitor;
+    setQuoteIndex((prev) => (prev + 1) % currentList.length);
   };
+
+  const currentQuotesList = tabQuotes[activeTab] || tabQuotes.monitor;
+  const currentQuoteText = currentQuotesList[quoteIndex] || currentQuotesList[0];
 
   const [stats, setStats] = useState<UserStats>(() => {
     const saved = localStorage.getItem("noctra_stats");
@@ -1254,11 +1280,11 @@ export default function Index() {
           
           <div
             onClick={cycleQuote}
-            className="mr-1.5 mb-8 bg-white text-zinc-900 p-2.5 rounded-2xl shadow-2xl max-w-[160px] cursor-pointer hover:bg-amber-50 transform -rotate-2 border-2 border-indigo-400"
+            className="mr-1.5 mb-8 bg-white text-zinc-900 p-2.5 rounded-2xl shadow-2xl max-w-[160px] cursor-pointer hover:bg-amber-50 transform -rotate-2 border-2 border-indigo-400 transition-all animate-in fade-in zoom-in-95 duration-200"
             title="Toque para nova dica"
           >
             <p className="text-[10px] font-bold text-zinc-900 leading-tight line-clamp-2">
-              "{quotes[quoteIndex]}"
+              "{currentQuoteText}"
             </p>
           </div>
 
