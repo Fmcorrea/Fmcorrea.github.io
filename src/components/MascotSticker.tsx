@@ -9,52 +9,53 @@ export function MascotSticker({ className = "", size = "normal" }: { className?:
     <div className={`relative ${dimensionClass} ${className} flex items-center justify-center select-none`}>
       <svg
         viewBox="0 0 200 220"
-        className="w-full h-full drop-shadow-[0_12px_24px_rgba(0,0,0,0.85)] filter"
+        className="w-full h-full drop-shadow-[0_16px_32px_rgba(0,0,0,0.9)] filter"
         xmlns="http://www.w3.org/2000/svg"
       >
-        {/* Sticker White Border Outline */}
+        {/* Die-cut Sticker White Border */}
         <path
-          d="M100 10 C145 10, 185 40, 185 95 C185 140, 175 170, 155 195 C135 215, 115 210, 100 210 C85 210, 65 215, 45 195 C25 170, 15 140, 15 95 C15 40, 55 10, 100 10 Z"
+          d="M100 8 C150 8, 190 38, 190 95 C190 145, 178 175, 155 200 C135 220, 112 215, 100 215 C88 215, 65 220, 45 200 C22 175, 10 145, 10 95 C10 38, 50 8, 100 8 Z"
           fill="#FFFFFF"
-          stroke="#E2E8F0"
+          stroke="#CBD5E1"
           strokeWidth="6"
         />
 
-        {/* Cute Blue Bear Body */}
-        <circle cx="100" cy="115" r="65" fill="#6366F1" />
+        {/* Soft Indigo Blue Bear Head */}
+        <circle cx="100" cy="115" r="62" fill="#6366F1" />
         
-        {/* Ears */}
-        <circle cx="55" cy="65" r="22" fill="#6366F1" />
-        <circle cx="55" cy="65" r="12" fill="#A5B4FC" />
+        {/* Left Ear */}
+        <circle cx="52" cy="64" r="22" fill="#6366F1" />
+        <circle cx="52" cy="64" r="12" fill="#C7D2FE" />
         
-        <circle cx="145" cy="65" r="22" fill="#6366F1" />
-        <circle cx="145" cy="65" r="12" fill="#A5B4FC" />
+        {/* Right Ear */}
+        <circle cx="148" cy="64" r="22" fill="#6366F1" />
+        <circle cx="148" cy="64" r="12" fill="#C7D2FE" />
 
-        {/* Sleeping Cap (Night Cap) */}
-        <path d="M60 55 Q 100 15, 155 35 Q 130 50, 115 65 Z" fill="#818CF8" />
-        <path d="M140 28 Q 160 15, 175 25 Q 170 40, 155 35 Z" fill="#FBBF24" />
-        <circle cx="178" cy="28" r="8" fill="#FBBF24" />
+        {/* Sleeping Nightcap */}
+        <path d="M58 56 Q 100 12, 160 38 Q 135 52, 118 68 Z" fill="#818CF8" />
+        <path d="M145 30 Q 165 16, 182 28 Q 175 42, 160 38 Z" fill="#FBBF24" />
+        <circle cx="185" cy="28" r="9" fill="#FBBF24" />
 
-        {/* Cap Base Trim */}
-        <path d="M55 52 Q 100 68, 148 50 Q 148 58, 100 75 Q 55 58, 55 52 Z" fill="#4F46E5" />
+        {/* Cap Base Hem */}
+        <path d="M52 50 Q 100 68, 152 48 Q 152 56, 100 74 Q 52 56, 52 50 Z" fill="#4F46E5" />
 
-        {/* Belly Patch */}
-        <ellipse cx="100" cy="135" rx="38" ry="32" fill="#E0E7FF" />
+        {/* Belly / Snout Patch Area */}
+        <ellipse cx="100" cy="132" rx="36" ry="30" fill="#EEF2FF" />
 
-        {/* Closed Sleeping Eyes (Arcs) */}
-        <path d="M75 105 Q 85 115, 95 105" fill="none" stroke="#1E1B4B" strokeWidth="4" strokeLinecap="round" />
-        <path d="M105 105 Q 115 115, 125 105" fill="none" stroke="#1E1B4B" strokeWidth="4" strokeLinecap="round" />
+        {/* Sleeping Eyes (Peaceful Arcs) */}
+        <path d="M74 102 Q 84 112, 94 102" fill="none" stroke="#1E1B4B" strokeWidth="4.5" strokeLinecap="round" />
+        <path d="M106 102 Q 116 112, 126 102" fill="none" stroke="#1E1B4B" strokeWidth="4.5" strokeLinecap="round" />
 
-        {/* Cute Rosy Cheeks */}
-        <circle cx="68" cy="118" r="8" fill="#F472B6" opacity="0.6" />
-        <circle cx="132" cy="118" r="8" fill="#F472B6" opacity="0.6" />
+        {/* Rosy Cheeks */}
+        <circle cx="66" cy="116" r="9" fill="#F472B6" opacity="0.65" />
+        <circle cx="134" cy="116" r="9" fill="#F472B6" opacity="0.65" />
 
-        {/* Snout & Nose */}
-        <ellipse cx="100" cy="116" rx="14" ry="10" fill="#F1F5F9" />
-        <ellipse cx="100" cy="113" rx="6" ry="4" fill="#1E1B4B" />
+        {/* Snout & Cute Nose */}
+        <ellipse cx="100" cy="114" rx="14" ry="10" fill="#FFFFFF" />
+        <ellipse cx="100" cy="111" rx="6" ry="4" fill="#1E1B4B" />
 
-        {/* Happy Sleeping Smile */}
-        <path d="M96 122 Q 100 126, 104 122" fill="none" stroke="#1E1B4B" strokeWidth="3" strokeLinecap="round" />
+        {/* Contented Sleeping Smile */}
+        <path d="M95 120 Q 100 125, 105 120" fill="none" stroke="#1E1B4B" strokeWidth="3" strokeLinecap="round" />
       </svg>
     </div>
   );
