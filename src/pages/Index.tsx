@@ -72,9 +72,10 @@ export interface ExerciseItem {
 }
 
 const BG_SCENARIOS = [
-  { id: "moon_bear", name: "Ursinho na Lua", url: "/cartoon-bg-1.png" },
-  { id: "cosmic_dream", name: "Noite Mágica Estrelada", url: "/cartoon-bg-2.png" },
-  { id: "starry_forest", name: "Floresta Encantada", url: "https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop" }
+  { id: "bg1", name: "Ursinho na Noite Estrelada", url: "/cartoon-bg-1.jpg" },
+  { id: "bg2", name: "Cama na Floresta", url: "/cartoon-bg-2.jpg" },
+  { id: "bg3", name: "Pinheiros ao Luar", url: "/cartoon-bg-3.jpg" },
+  { id: "bg4", name: "Praia Noturna Mágica", url: "/cartoon-bg-4.jpg" }
 ];
 
 const INITIAL_MISSIONS: Mission[] = [
