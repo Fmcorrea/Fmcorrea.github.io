@@ -561,7 +561,7 @@ export default function Index() {
   };
 
   return (
-    <div className="min-h-screen relative text-white pb-28 font-sans antialiased selection:bg-[#6366f1]/30 selection:text-white">
+    <div className="min-h-screen relative text-white pb-32 font-sans antialiased selection:bg-[#6366f1]/30 selection:text-white">
       
       {/* Background Image - Adjusted to fit mobile screen proportions */}
       <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none flex items-center justify-center">
@@ -687,7 +687,7 @@ export default function Index() {
       />
 
       {/* BOTTOM MOBILE NAVIGATION BAR WITH CORNER MASCOT STICKER */}
-      <nav className="fixed bottom-0 left-0 right-0 bg-black/90 backdrop-blur-xl border-t border-white/15 z-40 py-2 px-4">
+      <nav className="fixed bottom-0 left-0 right-0 bg-black/90 backdrop-blur-xl border-t border-white/15 z-40 py-2.5 px-4">
         <div className="max-w-md mx-auto flex justify-between items-center pr-28">
           
           <button
@@ -732,12 +732,12 @@ export default function Index() {
 
         </div>
 
-        {/* CORNER MASCOT STICKER WITH SPEECH BUBBLE */}
-        <div className="absolute right-3 bottom-1 z-50 flex items-end pointer-events-auto">
+        {/* CORNER MASCOT STICKER WITH SPEECH BUBBLE - positioned safely above nav */}
+        <div className="absolute right-3 bottom-14 z-50 flex items-end pointer-events-auto">
           
           <div
             onClick={cycleQuote}
-            className="mr-1.5 mb-8 bg-white text-zinc-900 p-2.5 rounded-2xl shadow-2xl max-w-[160px] cursor-pointer hover:bg-amber-50 transform -rotate-2 border-2 border-indigo-400 transition-all animate-in fade-in zoom-in-95 duration-200"
+            className="mr-1.5 mb-6 bg-white text-zinc-900 p-2.5 rounded-2xl shadow-2xl max-w-[150px] cursor-pointer hover:bg-amber-50 transform -rotate-2 border-2 border-indigo-400 transition-all animate-in fade-in zoom-in-95 duration-200 pointer-events-auto"
             title="Toque para nova dica"
           >
             <p className="text-[10px] font-bold text-zinc-900 leading-tight line-clamp-2">
@@ -747,7 +747,7 @@ export default function Index() {
 
           <div
             onClick={cycleQuote}
-            className="cursor-pointer transform hover:scale-105 transition-transform group"
+            className="cursor-pointer transform hover:scale-105 transition-transform group pointer-events-auto"
             title="Toque no Nocty!"
           >
             <MascotSticker size="normal" />
