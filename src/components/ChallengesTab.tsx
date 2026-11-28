@@ -31,7 +31,7 @@ export function ChallengesTab({
 
   return (
     <div className="space-y-4 pb-6">
-      <div className="grid grid-cols-2 bg-black/50 backdrop-blur-md p-1 rounded-xl border border-white/15">
+      <div className="grid grid-cols-2 bg-black/35 backdrop-blur-sm p-1 rounded-xl border border-white/15">
         <button
           onClick={() => setCoupleTab("individual")}
           className={`py-2 text-xs font-semibold rounded-lg transition-all ${
@@ -56,13 +56,13 @@ export function ChallengesTab({
 
       {coupleTab === "individual" ? (
         <div className="space-y-4">
-          <div className="bg-black/40 backdrop-blur-md border border-white/20 p-5 rounded-2xl relative overflow-hidden space-y-3">
+          <div className="bg-black/30 backdrop-blur-sm border border-white/20 p-5 rounded-2xl relative overflow-hidden space-y-3">
             <div className="absolute top-0 right-0 p-6 opacity-10 pointer-events-none">
               <Trophy className="w-24 h-24 text-amber-400" />
             </div>
             <div className="flex justify-between items-start">
               <div>
-                <p className="text-xs font-medium text-indigo-400 uppercase tracking-wider">Nível do Utilizador</p>
+                <p className="text-xs font-medium text-indigo-300 uppercase tracking-wider">Nível do Utilizador</p>
                 <h2 className="text-2xl font-bold text-white mt-1">{stats.level}</h2>
               </div>
               <Badge variant="outline" className="border-amber-500/40 text-amber-400 bg-amber-500/20">
@@ -74,22 +74,22 @@ export function ChallengesTab({
                 <span className="text-indigo-200/70">Progresso XP</span>
                 <span className="font-mono font-semibold text-white">{stats.xp} / 2000 XP</span>
               </div>
-              <Progress value={(stats.xp % 1000) / 10} className="h-2 bg-black/60" />
+              <Progress value={(stats.xp % 1000) / 10} className="h-2 bg-black/50" />
             </div>
           </div>
 
-          <div className="bg-black/40 backdrop-blur-md border border-white/20 p-5 rounded-2xl space-y-3">
+          <div className="bg-black/30 backdrop-blur-sm border border-white/20 p-5 rounded-2xl space-y-3">
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-indigo-400" />
               <h2 className="text-sm font-semibold text-white">Missões Semanais</h2>
             </div>
             <div className="space-y-3">
               {missions.map(m => (
-                <div key={m.id} className="bg-black/50 p-3.5 rounded-xl border border-white/15 space-y-2">
+                <div key={m.id} className="bg-black/35 p-3.5 rounded-xl border border-white/15 space-y-2">
                   <div className="flex justify-between items-start">
                     <div>
                       <p className="text-sm font-semibold text-white">{m.title}</p>
-                      <p className="text-xs text-indigo-200/70 mt-0.5">{m.description}</p>
+                      <p className="text-xs text-indigo-200/80 mt-0.5">{m.description}</p>
                     </div>
                     <span className="text-xs font-bold font-mono text-indigo-300 bg-indigo-500/20 px-2 py-0.5 rounded-md border border-indigo-400/40">
                       +{m.rewardXp} XP
@@ -100,14 +100,14 @@ export function ChallengesTab({
                       <span>Progresso</span>
                       <span className="font-mono">{m.progress} / {m.target}</span>
                     </div>
-                    <Progress value={(m.progress / m.target) * 100} className="h-1.5 bg-black/60" />
+                    <Progress value={(m.progress / m.target) * 100} className="h-1.5 bg-black/50" />
                   </div>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="bg-black/40 backdrop-blur-md border border-white/20 p-5 rounded-2xl space-y-3">
+          <div className="bg-black/30 backdrop-blur-sm border border-white/20 p-5 rounded-2xl space-y-3">
             <div className="flex items-center gap-2">
               <Award className="w-4 h-4 text-emerald-400" />
               <h2 className="text-sm font-semibold text-white">Galeria de Conquistas</h2>
@@ -118,11 +118,11 @@ export function ChallengesTab({
                   key={b.id}
                   className={`p-3 rounded-xl border flex items-center space-x-3 transition-all ${
                     b.unlocked
-                      ? 'bg-black/50 border-white/15 text-white shadow-sm'
-                      : 'bg-black/30 border-white/5 opacity-50 text-zinc-500'
+                      ? 'bg-black/35 border-white/15 text-white shadow-sm'
+                      : 'bg-black/20 border-white/5 opacity-50 text-zinc-500'
                   }`}
                 >
-                  <div className="text-2xl p-2 rounded-lg bg-black/60 border border-white/10 shrink-0">
+                  <div className="text-2xl p-2 rounded-lg bg-black/40 border border-white/10 shrink-0">
                     {b.icon}
                   </div>
                   <div className="min-w-0">
@@ -139,30 +139,30 @@ export function ChallengesTab({
         </div>
       ) : (
         <div className="space-y-4">
-          <div className="bg-black/40 backdrop-blur-md border border-white/20 p-5 rounded-2xl space-y-4">
+          <div className="bg-black/30 backdrop-blur-sm border border-white/20 p-5 rounded-2xl space-y-4">
             <div className="flex items-center gap-2">
               <Users className="w-5 h-5 text-indigo-400" />
               <h2 className="text-base font-bold text-white">Duelo do Casal Silencioso</h2>
             </div>
-            <p className="text-xs text-indigo-200/70">
+            <p className="text-xs text-indigo-200/80">
               Compare o Snore Score com o seu parceiro(a) e conquiste o título de Guardião do Silêncio.
             </p>
               
             {couple.active ? (
               <div className="space-y-4">
-                <div className="bg-black/50 p-4 rounded-xl border border-white/15 space-y-3">
+                <div className="bg-black/35 p-4 rounded-xl border border-white/15 space-y-3">
                   <div className="flex justify-between items-center text-xs text-indigo-200/90">
                     <span>Código de Conexão</span>
-                    <span className="font-mono text-white font-bold bg-black/70 px-2.5 py-1 rounded border border-white/15">{couple.code}</span>
+                    <span className="font-mono text-white font-bold bg-black/50 px-2.5 py-1 rounded border border-white/15">{couple.code}</span>
                   </div>
                   
                   <div className="grid grid-cols-2 gap-3 pt-2">
-                    <div className="bg-indigo-950/50 p-3 rounded-lg border border-indigo-500/40 text-center">
+                    <div className="bg-black/40 p-3 rounded-lg border border-indigo-500/40 text-center">
                       <p className="text-xs text-indigo-300 font-medium">Tu</p>
                       <p className="text-3xl font-mono font-bold text-white mt-1">{couple.myScore}</p>
                       <p className="text-[10px] text-indigo-200/70 mt-0.5">Snore Score Médio</p>
                     </div>
-                    <div className="bg-black/50 p-3 rounded-lg border border-white/15 text-center">
+                    <div className="bg-black/35 p-3 rounded-lg border border-white/15 text-center">
                       <p className="text-xs text-indigo-200/70 font-medium">{couple.partnerName}</p>
                       <p className="text-3xl font-mono font-bold text-white mt-1">{couple.partnerScore}</p>
                       <p className="text-[10px] text-indigo-200/70 mt-0.5">Snore Score Médio</p>
@@ -189,7 +189,7 @@ export function ChallengesTab({
                     placeholder="Ex: NOCTRA-4821"
                     value={coupleCodeInput}
                     onChange={(e) => setCoupleCodeInput(e.target.value)}
-                    className="bg-black/50 border-white/20 text-white font-mono uppercase"
+                    className="bg-black/35 border-white/20 text-white font-mono uppercase"
                   />
                   <Button type="submit" className="bg-[#6366f1] hover:bg-[#5859e8] text-white">Ligar</Button>
                 </div>
