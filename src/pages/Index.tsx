@@ -686,7 +686,7 @@ export default function Index() {
         }}
       />
 
-      {/* BOTTOM MOBILE NAVIGATION BAR WITH CORNER MASCOT STICKER */}
+      {/* BOTTOM MOBILE NAVIGATION BAR WITH SEPARATED SPEECH BUBBLE & MASCOT STICKER */}
       <nav className="fixed bottom-0 left-0 right-0 bg-black/90 backdrop-blur-xl border-t border-white/15 z-40 py-2 px-4">
         <div className="max-w-md mx-auto flex justify-between items-center pr-28">
           
@@ -732,12 +732,13 @@ export default function Index() {
 
         </div>
 
-        {/* CORNER MASCOT STICKER WITH SPEECH BUBBLE */}
-        <div className="absolute right-3 bottom-1 z-50 flex items-end pointer-events-auto">
+        {/* SEPARATED SPEECH BUBBLE & MASCOT STICKER */}
+        <div className="absolute right-3 bottom-1.5 z-50 flex items-end pointer-events-auto">
           
+          {/* Speech bubble positioned higher above the mascot */}
           <div
             onClick={cycleQuote}
-            className="mr-1.5 mb-8 bg-white text-zinc-900 p-2.5 rounded-2xl shadow-2xl max-w-[160px] cursor-pointer hover:bg-amber-50 transform -rotate-2 border-2 border-indigo-400 transition-all animate-in fade-in zoom-in-95 duration-200"
+            className="absolute -top-16 right-10 bg-white text-zinc-900 p-2.5 rounded-2xl shadow-2xl max-w-[160px] cursor-pointer hover:bg-amber-50 transform -rotate-2 border-2 border-indigo-400 transition-all animate-in fade-in zoom-in-95 duration-200"
             title="Toque para nova dica"
           >
             <p className="text-[10px] font-bold text-zinc-900 leading-tight line-clamp-2">
