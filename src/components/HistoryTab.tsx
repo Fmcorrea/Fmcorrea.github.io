@@ -18,13 +18,13 @@ export function HistoryTab({ history }: HistoryTabProps) {
         <span className="text-xs text-indigo-200/70 font-mono">Últimos 7 dias</span>
       </div>
 
-      <div className="bg-black/30 backdrop-blur-sm border border-white/20 p-5 rounded-2xl space-y-4">
+      <div className="bg-black/40 backdrop-blur-[2px] border border-white/15 p-5 rounded-2xl space-y-4">
         <div className="space-y-0.5">
           <h3 className="text-sm font-semibold text-white">Média de Snore Score</h3>
           <p className="text-xs text-indigo-200/70">Quanto mais alto, mais silenciosa foi a noite.</p>
         </div>
           
-        <div className="h-40 flex items-end justify-between gap-2 pt-6 px-2 bg-black/35 rounded-xl border border-white/15">
+        <div className="h-40 flex items-end justify-between gap-2 pt-6 px-2 bg-black/30 backdrop-blur-[2px] rounded-xl border border-white/10">
           {history.slice(0, 5).reverse().map((h) => (
             <div key={h.id} className="flex-1 flex flex-col items-center gap-2 h-full justify-end">
               <span className="text-[10px] font-mono text-indigo-200/90">{h.snoreScore}</span>
@@ -42,18 +42,18 @@ export function HistoryTab({ history }: HistoryTabProps) {
         <div className="space-y-2 pt-2">
           <p className="text-xs font-semibold text-indigo-200">Registo Detalhado por Noite</p>
           {history.map(item => (
-            <div key={item.id} className="bg-black/35 p-3.5 rounded-xl border border-white/15 flex items-center justify-between">
+            <div key={item.id} className="bg-black/30 backdrop-blur-[2px] p-3.5 rounded-xl border border-white/10 flex items-center justify-between">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-bold text-white">{item.date}</span>
-                  <span className="text-[10px] px-2 py-0.5 rounded bg-black/50 text-indigo-200 font-mono border border-white/15">
+                  <span className="text-[10px] px-2 py-0.5 rounded bg-black/40 text-indigo-200 font-mono border border-white/10">
                     {Math.floor(item.durationMinutes / 60)}h {item.durationMinutes % 60}m
                   </span>
                 </div>
                 {item.factors.length > 0 && (
                   <div className="flex gap-1 flex-wrap">
                     {item.factors.map(f => (
-                      <span key={f} className="text-[10px] text-indigo-200/70 bg-black/40 px-1.5 py-0.5 rounded border border-white/10">{f}</span>
+                      <span key={f} className="text-[10px] text-indigo-200/70 bg-black/35 px-1.5 py-0.5 rounded border border-white/5">{f}</span>
                     ))}
                   </div>
                 )}
