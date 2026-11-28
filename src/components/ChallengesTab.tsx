@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Trophy, Sparkles, Award, Users } from "lucide-react";
+import { Trophy, Sparkles, Award, Users, Zap, ShieldAlert, Star } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
@@ -31,105 +31,105 @@ export function ChallengesTab({
 
   return (
     <div className="space-y-4 pb-6">
-      <div className="grid grid-cols-2 bg-black/40 backdrop-blur-[2px] p-1 rounded-xl border border-white/15">
+      <div className="grid grid-cols-2 bg-black/40 backdrop-blur-[2px] p-1.5 rounded-2xl border-2 border-indigo-400/40">
         <button
           onClick={() => setCoupleTab("individual")}
-          className={`py-2 text-xs font-semibold rounded-lg transition-all ${
+          className={`py-2.5 text-xs font-black tracking-wider rounded-xl transition-all ${
             coupleTab === "individual"
-              ? 'bg-[#6366f1] text-white shadow-md'
-              : 'text-indigo-200/70 hover:text-white'
+              ? 'bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-lg shadow-pink-500/40 border border-pink-300'
+              : 'text-indigo-200 hover:text-white'
           }`}
         >
-          Solo & Missões
+          🏆 Solo & Missões
         </button>
         <button
           onClick={() => setCoupleTab("couple")}
-          className={`py-2 text-xs font-semibold rounded-lg transition-all ${
+          className={`py-2.5 text-xs font-black tracking-wider rounded-xl transition-all ${
             coupleTab === "couple"
-              ? 'bg-[#6366f1] text-white shadow-md'
-              : 'text-indigo-200/70 hover:text-white'
+              ? 'bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-lg shadow-pink-500/40 border border-pink-300'
+              : 'text-indigo-200 hover:text-white'
           }`}
         >
-          Duelo de Casal 💑
+          💑 Duelo de Casal
         </button>
       </div>
 
       {coupleTab === "individual" ? (
         <div className="space-y-4">
-          <div className="bg-black/40 backdrop-blur-[2px] border border-white/15 p-5 rounded-2xl relative overflow-hidden space-y-3">
-            <div className="absolute top-0 right-0 p-6 opacity-10 pointer-events-none">
-              <Trophy className="w-24 h-24 text-amber-400" />
+          <div className="bg-black/40 backdrop-blur-[2px] border-2 border-indigo-500/40 p-5 rounded-3xl relative overflow-hidden space-y-3 shadow-xl">
+            <div className="absolute top-0 right-0 p-4 opacity-15 pointer-events-none transform rotate-12">
+              <Trophy className="w-28 h-28 text-amber-400 animate-pulse" />
             </div>
             <div className="flex justify-between items-start">
               <div>
-                <p className="text-xs font-medium text-indigo-300 uppercase tracking-wider">Nível do Utilizador</p>
-                <h2 className="text-2xl font-bold text-white mt-1">{stats.level}</h2>
+                <p className="text-xs font-extrabold text-pink-300 uppercase tracking-widest flex items-center gap-1"><Star className="w-3.5 h-3.5 fill-pink-300" /> Nível do Guardião</p>
+                <h2 className="text-2xl font-black text-white mt-1 tracking-wide">{stats.level}</h2>
               </div>
-              <Badge variant="outline" className="border-amber-500/40 text-amber-400 bg-amber-500/20">
-                Nível {stats.levelNumber}
+              <Badge variant="outline" className="border-amber-400/60 text-amber-300 bg-amber-500/20 font-black px-3 py-1 text-xs shadow">
+                ⭐ Nível {stats.levelNumber}
               </Badge>
             </div>
-            <div className="space-y-1.5">
-              <div className="flex justify-between text-xs">
-                <span className="text-indigo-200/70">Progresso XP</span>
-                <span className="font-mono font-semibold text-white">{stats.xp} / 2000 XP</span>
+            <div className="space-y-2">
+              <div className="flex justify-between text-xs font-extrabold">
+                <span className="text-indigo-200">Experiência de Sono</span>
+                <span className="font-mono text-amber-300">{stats.xp} / 2000 XP</span>
               </div>
-              <Progress value={(stats.xp % 1000) / 10} className="h-2 bg-black/40" />
+              <Progress value={(stats.xp % 1000) / 10} className="h-3 bg-black/50 border border-white/10" />
             </div>
           </div>
 
-          <div className="bg-black/40 backdrop-blur-[2px] border border-white/15 p-5 rounded-2xl space-y-3">
+          <div className="bg-black/40 backdrop-blur-[2px] border-2 border-indigo-500/40 p-5 rounded-3xl space-y-3 shadow-xl">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-indigo-400" />
-              <h2 className="text-sm font-semibold text-white">Missões Semanais</h2>
+              <Sparkles className="w-5 h-5 text-pink-400 animate-spin" />
+              <h2 className="text-base font-black text-white tracking-wide">Missões Mágicas Semanais</h2>
             </div>
             <div className="space-y-3">
               {missions.map(m => (
-                <div key={m.id} className="bg-black/30 backdrop-blur-[2px] p-3.5 rounded-xl border border-white/10 space-y-2">
+                <div key={m.id} className="bg-black/30 backdrop-blur-[2px] p-4 rounded-2xl border border-indigo-400/30 space-y-2.5 shadow">
                   <div className="flex justify-between items-start">
                     <div>
-                      <p className="text-sm font-semibold text-white">{m.title}</p>
-                      <p className="text-xs text-indigo-200/80 mt-0.5">{m.description}</p>
+                      <p className="text-sm font-black text-white">{m.title}</p>
+                      <p className="text-xs text-indigo-200/90 mt-0.5 font-medium">{m.description}</p>
                     </div>
-                    <span className="text-xs font-bold font-mono text-indigo-300 bg-indigo-500/20 px-2 py-0.5 rounded-md border border-indigo-400/40">
-                      +{m.rewardXp} XP
+                    <span className="text-xs font-black font-mono text-amber-300 bg-amber-500/20 px-2.5 py-1 rounded-lg border border-amber-400/50 shadow flex items-center gap-1">
+                      <Zap className="w-3.5 h-3.5 fill-amber-300" /> +{m.rewardXp} XP
                     </span>
                   </div>
-                  <div className="space-y-1">
-                    <div className="flex justify-between text-[11px] text-indigo-200/70">
-                      <span>Progresso</span>
-                      <span className="font-mono">{m.progress} / {m.target}</span>
+                  <div className="space-y-1.5">
+                    <div className="flex justify-between text-[11px] font-bold text-indigo-200">
+                      <span>Progresso da Missão</span>
+                      <span className="font-mono text-cyan-300">{m.progress} / {m.target}</span>
                     </div>
-                    <Progress value={(m.progress / m.target) * 100} className="h-1.5 bg-black/40" />
+                    <Progress value={(m.progress / m.target) * 100} className="h-2 bg-black/50 border border-white/10" />
                   </div>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="bg-black/40 backdrop-blur-[2px] border border-white/15 p-5 rounded-2xl space-y-3">
+          <div className="bg-black/40 backdrop-blur-[2px] border-2 border-indigo-500/40 p-5 rounded-3xl space-y-3 shadow-xl">
             <div className="flex items-center gap-2">
-              <Award className="w-4 h-4 text-emerald-400" />
-              <h2 className="text-sm font-semibold text-white">Galeria de Conquistas</h2>
+              <Award className="w-5 h-5 text-emerald-400" />
+              <h2 className="text-base font-black text-white tracking-wide">Galeria de Troféus & Emblemas</h2>
             </div>
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-2 gap-3">
               {badges.map(b => (
                 <div
                   key={b.id}
-                  className={`p-3 rounded-xl border flex items-center space-x-3 transition-all ${
+                  className={`p-3.5 rounded-2xl border-2 flex items-center space-x-3 transition-all ${
                     b.unlocked
-                      ? 'bg-black/30 backdrop-blur-[2px] border-white/10 text-white shadow-sm'
-                      : 'bg-black/20 backdrop-blur-[2px] border-white/5 opacity-50 text-zinc-500'
+                      ? 'bg-black/35 backdrop-blur-[2px] border-amber-400/50 text-white shadow-lg shadow-amber-500/20'
+                      : 'bg-black/20 backdrop-blur-[2px] border-white/10 opacity-50 text-zinc-400'
                   }`}
                 >
-                  <div className="text-2xl p-2 rounded-lg bg-black/30 border border-white/10 shrink-0">
+                  <div className="text-3xl p-2 rounded-xl bg-black/40 border border-white/20 shrink-0 transform hover:scale-110 transition-transform">
                     {b.icon}
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs font-bold truncate">{b.title}</p>
-                    <p className="text-[10px] text-indigo-200/70 truncate mt-0.5">{b.description}</p>
+                    <p className="text-xs font-black truncate">{b.title}</p>
+                    <p className="text-[10px] text-indigo-200/80 truncate mt-0.5 font-medium">{b.description}</p>
                     {b.unlockedDate && (
-                      <span className="inline-block text-[9px] text-emerald-400 mt-1">✓ {b.unlockedDate}</span>
+                      <span className="inline-block text-[10px] font-bold text-emerald-400 mt-1">✨ Conquistado ({b.unlockedDate})</span>
                     )}
                   </div>
                 </div>
@@ -139,59 +139,59 @@ export function ChallengesTab({
         </div>
       ) : (
         <div className="space-y-4">
-          <div className="bg-black/40 backdrop-blur-[2px] border border-white/15 p-5 rounded-2xl space-y-4">
+          <div className="bg-black/40 backdrop-blur-[2px] border-2 border-indigo-500/40 p-5 rounded-3xl space-y-4 shadow-xl">
             <div className="flex items-center gap-2">
-              <Users className="w-5 h-5 text-indigo-400" />
-              <h2 className="text-base font-bold text-white">Duelo do Casal Silencioso</h2>
+              <Users className="w-5 h-5 text-pink-400" />
+              <h2 className="text-base font-black text-white tracking-wide">Duelo do Casal Silencioso 💑</h2>
             </div>
-            <p className="text-xs text-indigo-200/80">
-              Compare o Snore Score com o seu parceiro(a) e conquiste o título de Guardião do Silêncio.
+            <p className="text-xs text-indigo-200/90 font-medium">
+              Conecte-se com o seu parceiro(a), comparem os Snore Scores e ganhem bónus épicos de descanso!
             </p>
               
             {couple.active ? (
               <div className="space-y-4">
-                <div className="bg-black/30 backdrop-blur-[2px] p-4 rounded-xl border border-white/10 space-y-3">
-                  <div className="flex justify-between items-center text-xs text-indigo-200/90">
-                    <span>Código de Conexão</span>
-                    <span className="font-mono text-white font-bold bg-black/40 px-2.5 py-1 rounded border border-white/10">{couple.code}</span>
+                <div className="bg-black/30 backdrop-blur-[2px] p-4 rounded-2xl border border-indigo-400/30 space-y-3">
+                  <div className="flex justify-between items-center text-xs text-indigo-200">
+                    <span className="font-bold">🔑 Código de Vínculo</span>
+                    <span className="font-mono text-cyan-300 font-black bg-black/50 px-3 py-1 rounded-lg border border-cyan-400/40">{couple.code}</span>
                   </div>
                   
                   <div className="grid grid-cols-2 gap-3 pt-2">
-                    <div className="bg-black/35 backdrop-blur-[2px] p-3 rounded-lg border border-indigo-500/40 text-center">
-                      <p className="text-xs text-indigo-300 font-medium">Tu</p>
-                      <p className="text-3xl font-mono font-bold text-white mt-1">{couple.myScore}</p>
-                      <p className="text-[10px] text-indigo-200/70 mt-0.5">Snore Score Médio</p>
+                    <div className="bg-black/40 backdrop-blur-[2px] p-3.5 rounded-2xl border-2 border-pink-500/50 text-center shadow-lg">
+                      <p className="text-xs font-black text-pink-300">🛡️ Tu</p>
+                      <p className="text-3xl font-mono font-black text-white mt-1">{couple.myScore}</p>
+                      <p className="text-[10px] font-bold text-indigo-200/80 mt-0.5">Score Médio</p>
                     </div>
-                    <div className="bg-black/30 backdrop-blur-[2px] p-3 rounded-lg border border-white/10 text-center">
-                      <p className="text-xs text-indigo-200/70 font-medium">{couple.partnerName}</p>
-                      <p className="text-3xl font-mono font-bold text-white mt-1">{couple.partnerScore}</p>
-                      <p className="text-[10px] text-indigo-200/70 mt-0.5">Snore Score Médio</p>
+                    <div className="bg-black/35 backdrop-blur-[2px] p-3.5 rounded-2xl border border-indigo-400/40 text-center">
+                      <p className="text-xs font-black text-cyan-300">👑 {couple.partnerName}</p>
+                      <p className="text-3xl font-mono font-black text-white mt-1">{couple.partnerScore}</p>
+                      <p className="text-[10px] font-bold text-indigo-200/80 mt-0.5">Score Médio</p>
                     </div>
                   </div>
                 </div>
 
-                <div className="bg-gradient-to-r from-amber-500/20 to-purple-500/20 border border-amber-500/40 rounded-xl p-4 space-y-2">
-                  <div className="flex items-center gap-2 text-amber-400 font-semibold text-xs">
-                    <Trophy className="w-4 h-4 shrink-0" /> Guardião do Silêncio (Última Noite)
+                <div className="bg-gradient-to-r from-amber-500/25 via-purple-500/25 to-pink-500/25 border-2 border-amber-400/60 rounded-2xl p-4 space-y-2 shadow-xl">
+                  <div className="flex items-center gap-2 text-amber-300 font-black text-xs">
+                    <Trophy className="w-4 h-4 shrink-0 text-amber-400" /> 🏆 Guardião do Silêncio (Última Noite)
                   </div>
-                  <p className="text-sm font-medium text-white">{couple.guardianTitle}</p>
-                  <div className="pt-2 border-t border-amber-500/30 text-xs text-indigo-200/90 flex items-center justify-between">
-                    <span>Aposta Leve da Semana:</span>
-                    <span className="font-medium text-amber-300">{couple.prizeSuggestion}</span>
+                  <p className="text-sm font-black text-white">{couple.guardianTitle}</p>
+                  <div className="pt-2 border-t border-amber-400/30 text-xs text-indigo-200 flex items-center justify-between font-bold">
+                    <span>🎁 Recompensa Divertida:</span>
+                    <span className="font-black text-amber-300 bg-amber-500/20 px-2.5 py-0.5 rounded border border-amber-400/40">{couple.prizeSuggestion}</span>
                   </div>
                 </div>
               </div>
             ) : (
               <form onSubmit={handleConnectCouple} className="space-y-3">
-                <p className="text-xs text-indigo-200/90">Introduza o código do seu parceiro(a) para iniciar o duelo:</p>
+                <p className="text-xs text-indigo-200 font-bold">Insira o código do seu parceiro(a) para entrar na arena conjunta:</p>
                 <div className="flex gap-2">
                   <Input
                     placeholder="Ex: NOCTRA-4821"
                     value={coupleCodeInput}
                     onChange={(e) => setCoupleCodeInput(e.target.value)}
-                    className="bg-black/30 backdrop-blur-[2px] border-white/20 text-white font-mono uppercase"
+                    className="bg-black/30 backdrop-blur-[2px] border-white/25 text-white font-mono font-bold uppercase rounded-xl"
                   />
-                  <Button type="submit" className="bg-[#6366f1] hover:bg-[#5859e8] text-white">Ligar</Button>
+                  <Button type="submit" className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-400 hover:to-purple-500 text-white font-black px-6 rounded-xl shadow-lg">Ligar</Button>
                 </div>
               </form>
             )}

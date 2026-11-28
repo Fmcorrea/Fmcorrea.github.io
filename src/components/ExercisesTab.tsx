@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Activity, Play } from "lucide-react";
+import { Activity, Play, Zap, Sparkles, Flame } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ExerciseItem } from "@/pages/Index";
@@ -24,35 +24,35 @@ export function ExercisesTab({
   return (
     <div className="space-y-4 pb-6">
       <div className="flex justify-between items-center">
-        <h2 className="text-base font-bold text-white flex items-center gap-2">
-          <Activity className="w-4 h-4 text-indigo-400" /> Terapia Miofuncional
+        <h2 className="text-base font-black text-white flex items-center gap-2">
+          <Activity className="w-5 h-5 text-pink-400" /> Terapia Miofuncional Épica
         </h2>
-        <span className="text-xs text-indigo-300 font-mono">60s por exercício</span>
+        <span className="text-xs text-amber-300 font-mono font-black bg-amber-500/20 px-2.5 py-1 rounded-lg border border-amber-400/40">⏱️ 60s por treino</span>
       </div>
-      <p className="text-xs text-indigo-200/80">
-        Exercícios guiados pelo Nocty para tonificar a musculatura da garganta, palato mole e língua.
+      <p className="text-xs text-indigo-200/90 font-medium">
+        Fortaleça a musculatura da garganta, palato mole e língua com os mini-jogos guiados pelo Nocty!
       </p>
 
       {activeExercise ? (
-        <div className="bg-black/40 backdrop-blur-[2px] border border-indigo-500/50 p-5 rounded-2xl shadow-2xl relative overflow-hidden space-y-5">
-          <div className="absolute top-0 left-0 right-0 h-1 bg-[#6366f1] animate-pulse"></div>
-          <div className="text-center space-y-1">
-            <Badge variant="outline" className="border-indigo-400/50 text-indigo-300 bg-indigo-500/20 mb-1">
-              {activeExercise.category}
+        <div className="bg-black/40 backdrop-blur-[2px] border-2 border-pink-500/60 p-5 rounded-3xl shadow-2xl relative overflow-hidden space-y-5">
+          <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-400 animate-pulse"></div>
+          <div className="text-center space-y-1.5">
+            <Badge variant="outline" className="border-pink-400/60 text-pink-300 bg-pink-500/20 font-black px-3 py-1 mb-1 text-xs">
+              🔥 {activeExercise.category}
             </Badge>
-            <h3 className="text-xl font-bold text-white">{activeExercise.title}</h3>
-            <p className="text-indigo-200/70 text-xs">{activeExercise.description}</p>
+            <h3 className="text-2xl font-black text-white tracking-wide">{activeExercise.title}</h3>
+            <p className="text-indigo-200 text-xs font-medium max-w-xs mx-auto">{activeExercise.description}</p>
           </div>
             
-          <div className="w-32 h-32 mx-auto rounded-full bg-black/40 border-4 border-indigo-400/40 flex items-center justify-center shadow-2xl shadow-indigo-500/30">
-            <span className="text-4xl font-mono font-bold text-white">{exerciseTimeLeft}s</span>
+          <div className="w-36 h-36 mx-auto rounded-full bg-black/50 border-4 border-pink-400/60 flex items-center justify-center shadow-[0_0_30px_rgba(236,72,153,0.5)] transform animate-pulse">
+            <span className="text-4xl font-mono font-black text-amber-300 drop-shadow">{exerciseTimeLeft}s</span>
           </div>
 
-          <div className="bg-black/35 backdrop-blur-[2px] p-4 rounded-xl border border-white/10 text-left space-y-2">
-            <p className="text-xs font-semibold text-indigo-300">Instruções do Nocty:</p>
-            <ul className="text-xs text-indigo-200/90 space-y-1.5 list-disc pl-4">
+          <div className="bg-black/35 backdrop-blur-[2px] p-4 rounded-2xl border border-indigo-400/40 text-left space-y-2 shadow-inner">
+            <p className="text-xs font-black text-pink-300 flex items-center gap-1.5"><Sparkles className="w-4 h-4" /> Instruções do Treinador Nocty:</p>
+            <ul className="text-xs text-indigo-200 space-y-2 list-disc pl-4 font-medium">
               {activeExercise.instructions.map((ins, idx) => (
-                <li key={idx}>{ins}</li>
+                <li key={idx} className="leading-relaxed">{ins}</li>
               ))}
             </ul>
           </div>
@@ -61,32 +61,32 @@ export function ExercisesTab({
             <Button
               onClick={stopExercise}
               variant="outline"
-              className="w-full bg-black/30 backdrop-blur-[2px] border-white/20 text-indigo-200 hover:text-white"
+              className="w-full bg-black/40 backdrop-blur-[2px] border-white/25 text-white font-black py-6 rounded-2xl hover:bg-white/10"
             >
-              Terminar
+              Terminar Treino
             </Button>
           </div>
         </div>
       ) : (
         <div className="space-y-3">
           {exercisesList.map(ex => (
-            <div key={ex.id} className="bg-black/40 backdrop-blur-[2px] border border-white/15 p-4 rounded-2xl flex items-center justify-between hover:border-indigo-400/50 transition-all">
-              <div className="space-y-1 pr-3">
+            <div key={ex.id} className="bg-black/40 backdrop-blur-[2px] border-2 border-indigo-500/40 p-4 rounded-3xl flex items-center justify-between hover:border-pink-400/60 transition-all shadow-xl group">
+              <div className="space-y-1.5 pr-3">
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-400/40 font-medium">
-                    {ex.category}
+                  <span className="text-[10px] px-2.5 py-0.5 rounded-lg bg-pink-500/20 text-pink-300 border border-pink-400/40 font-black tracking-wider">
+                    ⚡ {ex.category}
                   </span>
-                  <span className="text-[10px] text-zinc-300 font-mono">⏱️ {ex.durationSec}s</span>
+                  <span className="text-[11px] text-cyan-300 font-mono font-bold">⏳ {ex.durationSec}s</span>
                 </div>
-                <h3 className="text-sm font-bold text-white">{ex.title}</h3>
-                <p className="text-xs text-indigo-200/70 line-clamp-1">{ex.description}</p>
+                <h3 className="text-sm font-black text-white tracking-wide group-hover:text-pink-300 transition-colors">{ex.title}</h3>
+                <p className="text-xs text-indigo-200/90 font-medium line-clamp-1">{ex.description}</p>
               </div>
               <Button
                 onClick={() => startExercise(ex)}
                 size="sm"
-                className="bg-[#6366f1] hover:bg-[#5859e8] text-white shrink-0 shadow-md shadow-[#6366f1]/40"
+                className="bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 hover:from-pink-400 hover:to-indigo-500 text-white font-black shrink-0 shadow-lg shadow-pink-500/40 px-4 py-5 rounded-2xl border border-pink-300/50 flex items-center gap-1.5"
               >
-                <Play className="w-3.5 h-3.5 fill-current mr-1" /> +{ex.xpReward} XP
+                <Play className="w-4 h-4 fill-current text-amber-300" /> <span className="text-amber-300 font-mono font-black">+{ex.xpReward} XP</span>
               </Button>
             </div>
           ))}
