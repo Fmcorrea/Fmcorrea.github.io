@@ -30,7 +30,7 @@ export function ChallengesTab({
   const [coupleTab, setCoupleTab] = useState<"individual" | "couple">("individual");
 
   return (
-    <div className="space-y-4 pb-6">
+    <div className="space-y-4 pb-6 overflow-hidden">
       <div className="grid grid-cols-2 bg-black/40 backdrop-blur-[2px] p-1.5 rounded-2xl border-2 border-indigo-400/40">
         <button
           onClick={() => setCoupleTab("individual")}
@@ -91,7 +91,7 @@ export function ChallengesTab({
                       <p className="text-sm font-black text-white">{m.title}</p>
                       <p className="text-xs text-indigo-200/90 mt-0.5 font-medium">{m.description}</p>
                     </div>
-                    <span className="text-xs font-black font-mono text-amber-300 bg-amber-500/20 px-2.5 py-1 rounded-lg border border-amber-400/50 shadow flex items-center gap-1">
+                    <span className="text-xs font-black font-mono text-amber-300 bg-amber-500/20 px-2.5 py-1 rounded-lg border border-amber-400/50 shadow flex items-center gap-1 shrink-0 ml-2">
                       <Zap className="w-3.5 h-3.5 fill-amber-300" /> +{m.rewardXp} XP
                     </span>
                   </div>
@@ -107,29 +107,29 @@ export function ChallengesTab({
             </div>
           </div>
 
-          <div className="bg-black/40 backdrop-blur-[2px] border-2 border-indigo-500/40 p-5 rounded-3xl space-y-3 shadow-xl">
+          <div className="bg-black/40 backdrop-blur-[2px] border-2 border-indigo-500/40 p-4 sm:p-5 rounded-3xl space-y-3 shadow-xl overflow-hidden">
             <div className="flex items-center gap-2">
-              <Award className="w-5 h-5 text-emerald-400" />
-              <h2 className="text-base font-black text-white tracking-wide">Galeria de Troféus & Emblemas</h2>
+              <Award className="w-5 h-5 text-emerald-400 shrink-0" />
+              <h2 className="text-base font-black text-white tracking-wide truncate">Galeria de Troféus & Emblemas</h2>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {badges.map(b => (
                 <div
                   key={b.id}
-                  className={`p-3.5 rounded-2xl border-2 flex items-center space-x-3 transition-all ${
+                  className={`p-3 rounded-2xl border-2 flex items-center space-x-3 transition-all min-w-0 ${
                     b.unlocked
                       ? 'bg-black/35 backdrop-blur-[2px] border-amber-400/50 text-white shadow-lg shadow-amber-500/20'
                       : 'bg-black/20 backdrop-blur-[2px] border-white/10 opacity-50 text-zinc-400'
                   }`}
                 >
-                  <div className="text-3xl p-2 rounded-xl bg-black/40 border border-white/20 shrink-0 transform hover:scale-110 transition-transform">
+                  <div className="text-2xl sm:text-3xl p-2 rounded-xl bg-black/40 border border-white/20 shrink-0 flex items-center justify-center w-12 h-12">
                     {b.icon}
                   </div>
-                  <div className="min-w-0">
+                  <div className="min-w-0 flex-1">
                     <p className="text-xs font-black truncate">{b.title}</p>
-                    <p className="text-[10px] text-indigo-200/80 truncate mt-0.5 font-medium">{b.description}</p>
+                    <p className="text-[10px] text-indigo-200/80 line-clamp-2 mt-0.5 font-medium leading-tight">{b.description}</p>
                     {b.unlockedDate && (
-                      <span className="inline-block text-[10px] font-bold text-emerald-400 mt-1">✨ Conquistado ({b.unlockedDate})</span>
+                      <span className="inline-block text-[9px] font-bold text-emerald-400 mt-1 truncate">✨ Conquistado</span>
                     )}
                   </div>
                 </div>
@@ -163,7 +163,7 @@ export function ChallengesTab({
                       <p className="text-[10px] font-bold text-indigo-200/80 mt-0.5">Score Médio</p>
                     </div>
                     <div className="bg-black/35 backdrop-blur-[2px] p-3.5 rounded-2xl border border-indigo-400/40 text-center">
-                      <p className="text-xs font-black text-cyan-300">👑 {couple.partnerName}</p>
+                      <p className="text-xs font-black text-cyan-300 truncate">👑 {couple.partnerName}</p>
                       <p className="text-3xl font-mono font-black text-white mt-1">{couple.partnerScore}</p>
                       <p className="text-[10px] font-bold text-indigo-200/80 mt-0.5">Score Médio</p>
                     </div>
@@ -175,9 +175,9 @@ export function ChallengesTab({
                     <Trophy className="w-4 h-4 shrink-0 text-amber-400" /> 🏆 Guardião do Silêncio (Última Noite)
                   </div>
                   <p className="text-sm font-black text-white">{couple.guardianTitle}</p>
-                  <div className="pt-2 border-t border-amber-400/30 text-xs text-indigo-200 flex items-center justify-between font-bold">
-                    <span>🎁 Recompensa Divertida:</span>
-                    <span className="font-black text-amber-300 bg-amber-500/20 px-2.5 py-0.5 rounded border border-amber-400/40">{couple.prizeSuggestion}</span>
+                  <div className="pt-2 border-t border-amber-400/30 text-xs text-indigo-200 flex items-center justify-between font-bold gap-2">
+                    <span>🎁 Recompensa:</span>
+                    <span className="font-black text-amber-300 bg-amber-500/20 px-2 py-0.5 rounded border border-amber-400/40 text-right truncate">{couple.prizeSuggestion}</span>
                   </div>
                 </div>
               </div>
