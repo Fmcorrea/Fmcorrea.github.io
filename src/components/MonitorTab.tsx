@@ -98,9 +98,9 @@ export function MonitorTab({
           <Button
             onClick={stopMonitoringSession}
             variant="destructive"
-            className="w-full py-6 text-base font-black tracking-wide shadow-xl shadow-red-500/40 rounded-2xl bg-gradient-to-r from-red-600 to-pink-600 hover:from-red-500 hover:to-pink-500 border border-red-400/50"
+            className="w-full py-5 text-sm sm:text-base font-black tracking-wide shadow-xl shadow-red-500/40 rounded-2xl bg-gradient-to-r from-red-600 to-pink-600 hover:from-red-500 hover:to-pink-500 border border-red-400/50 whitespace-normal h-auto leading-tight"
           >
-            <Square className="w-5 h-5 mr-2 fill-current" /> 🏁 Terminar Missão & Recolher XP
+            <Square className="w-5 h-5 mr-2 fill-current shrink-0" /> 🏁 Terminar Missão & Recolher XP
           </Button>
 
         </div>
@@ -171,9 +171,9 @@ export function MonitorTab({
 
           <Button
             onClick={startMonitoringSession}
-            className="w-full py-6 text-base font-black tracking-wide bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 hover:from-pink-400 hover:to-indigo-500 text-white shadow-2xl shadow-pink-500/50 rounded-2xl transition-all transform active:scale-95 border-2 border-pink-300/60 flex items-center justify-center gap-2"
+            className="w-full py-5 px-3 text-sm sm:text-base font-black tracking-wide bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 hover:from-pink-400 hover:to-indigo-500 text-white shadow-2xl shadow-pink-500/50 rounded-2xl transition-all transform active:scale-95 border-2 border-pink-300/60 flex items-center justify-center gap-2 whitespace-normal h-auto leading-tight text-center"
           >
-            <Play className="w-5 h-5 fill-current text-amber-300 animate-bounce" /> 🚀 Iniciar Missão de Sono Noturna
+            <Play className="w-5 h-5 fill-current text-amber-300 animate-bounce shrink-0" /> <span>🚀 Iniciar Missão de Sono Noturna</span>
           </Button>
 
         </div>
