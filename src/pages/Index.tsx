@@ -72,10 +72,10 @@ export interface ExerciseItem {
 }
 
 const BG_SCENARIOS = [
-  { id: "bg1", name: "Ursinho na Noite Estrelada", url: "/cartoon-bg-1.jpg" },
-  { id: "bg2", name: "Cama na Floresta", url: "/cartoon-bg-2.jpg" },
-  { id: "bg3", name: "Pinheiros ao Luar", url: "/cartoon-bg-3.jpg" },
-  { id: "bg4", name: "Praia Noturna Mágica", url: "/cartoon-bg-4.jpg" }
+  { id: "bg1", name: "Cenário 1", url: "/cartoon-bg-1.jpg" },
+  { id: "bg2", name: "Cenário 2", url: "/cartoon-bg-2.jpg" },
+  { id: "bg3", name: "Cenário 3", url: "/cartoon-bg-3.jpg" },
+  { id: "bg4", name: "Cenário 4", url: "/cartoon-bg-4.jpg" }
 ];
 
 const INITIAL_MISSIONS: Mission[] = [
@@ -563,13 +563,13 @@ export default function Index() {
   return (
     <div className="min-h-screen relative text-white pb-28 font-sans antialiased selection:bg-[#6366f1]/30 selection:text-white">
       
-      {/* Background Image */}
-      <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+      {/* Background Image - Adjusted to fit mobile screen proportions */}
+      <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none flex items-center justify-center">
         <div 
-          className="absolute inset-0 bg-cover bg-center transition-all duration-1000 scale-105 filter blur-[1px]"
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-all duration-1000 transform scale-100 sm:scale-105"
           style={{ backgroundImage: `url(${currentBg.url})` }}
         ></div>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/80 to-black/92 backdrop-blur-[2px]"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/75 to-black/90 backdrop-blur-[1px]"></div>
       </div>
 
       {/* Dimmed Nightscreen Overlay */}
