@@ -751,7 +751,7 @@ export default function Index() {
             className="cursor-pointer transform hover:scale-105 transition-transform group"
             title="Toque no Nocty!"
           >
-            <MascotSticker size="normal" />
+            <MascotSticker size="normal" mood={mascotMood} />
 
             {mascotMood === 'snoring' && (
               <div className="absolute -top-3 right-2 z-50 flex space-x-1 pointer-events-none">
