@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import {
   Moon, Flame, Trophy, History as HistoryIcon,
-  Activity, Wand2
+  Activity
 } from "lucide-react";
 import { MascotSticker } from "@/components/MascotSticker";
 import { Button } from "@/components/ui/button";
@@ -70,13 +70,6 @@ export interface ExerciseItem {
   instructions: string[];
   xpReward: number;
 }
-
-const BG_SCENARIOS = [
-  { id: "bg1", name: "Cenário 1", url: "/cartoon-bg-1.jpg" },
-  { id: "bg2", name: "Cenário 2", url: "/cartoon-bg-2.jpg" },
-  { id: "bg3", name: "Cenário 3", url: "/cartoon-bg-3.jpg" },
-  { id: "bg4", name: "Cenário 4", url: "/cartoon-bg-4.jpg" }
-];
 
 const INITIAL_MISSIONS: Mission[] = [
   { id: "m1", title: "Completar 3 sessões de exercícios", description: "Fortaleça os músculos da garganta e palato mole.", rewardXp: 150, target: 3, progress: 1, completed: false },
@@ -161,21 +154,6 @@ const INITIAL_HISTORY: NightRecord[] = [
 export default function Index() {
   const { toast } = useToast();
   const [activeTab, setActiveTab] = useState<string>("monitor");
-
-  const [currentBg, setCurrentBg] = useState(BG_SCENARIOS[0]);
-
-  useEffect(() => {
-    const randomScenario = BG_SCENARIOS[Math.floor(Math.random() * BG_SCENARIOS.length)];
-    setCurrentBg(randomScenario);
-  }, [activeTab]);
-
-  const shuffleBackground = () => {
-    let newBg;
-    do {
-      newBg = BG_SCENARIOS[Math.floor(Math.random() * BG_SCENARIOS.length)];
-    } while (newBg.id === currentBg.id);
-    setCurrentBg(newBg);
-  };
 
   const tabQuotes: Record<string, string[]> = {
     monitor: [
@@ -275,8 +253,6 @@ export default function Index() {
   const [lastNightSummary, setLastNightSummary] = useState<NightRecord | null>(null);
   const [showSummaryModal, setShowSummaryModal] = useState(false);
 
-  // Fora da sessão (isMonitoring = false) -> 'normal' (mascot-sticker.png)
-  // Dentro da sessão (isMonitoring = true) -> 'snoring' (mascot-sticker_sleeping.png)
   const mascotMood = isMonitoring ? 'snoring' : 'normal';
 
   const audioContextRef = useRef<AudioContext | null>(null);
@@ -561,16 +537,8 @@ export default function Index() {
   };
 
   return (
-    <div className="min-h-screen relative text-white pb-28 font-sans antialiased selection:bg-[#6366f1]/30 selection:text-white">
+    <div className="min-h-screen bg-slate-950 text-slate-100 pb-28 font-sans antialiased selection:bg-indigo-500/30 selection:text-white">
       
-      {/* Background Image - Completely natural without overlay */}
-      <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none flex items-center justify-center">
-        <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-all duration-1000 transform scale-100 sm:scale-105"
-          style={{ backgroundImage: `url(${currentBg.url})` }}
-        ></div>
-      </div>
-
       {/* Dimmed Nightscreen Overlay */}
       {isDimmed && (
         <div 
@@ -579,49 +547,41 @@ export default function Index() {
           title="Toque duas vezes para sair do modo escuro"
         >
           <div className="text-center space-y-4 opacity-30 hover:opacity-100 transition-opacity">
-            <div className="text-6xl font-mono font-bold tracking-widest text-[#6366f1]">
+            <div className="text-6xl font-mono font-bold tracking-widest text-indigo-400">
               {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
             </div>
-            <p className="text-sm text-zinc-400">Noctra • Modo Cabeceira Ativo</p>
-            <p className="text-xs text-zinc-600">(Toque em qualquer lugar para acender o ecrã)</p>
+            <p className="text-sm text-slate-400">Noctra • Modo Cabeceira Ativo</p>
+            <p className="text-xs text-slate-600">(Toque em qualquer lugar para acender o ecrã)</p>
           </div>
         </div>
       )}
 
       {/* HEADER */}
-      <header className="sticky top-0 z-40 bg-black/80 backdrop-blur-xl border-b border-white/10 px-4 py-3">
+      <header className="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-xl border-b border-slate-800 px-4 py-3">
         <div className="max-w-md mx-auto flex items-center justify-between">
           <div className="flex items-center space-x-2.5">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#6366f1] to-violet-700 flex items-center justify-center shadow-lg shadow-[#6366f1]/30">
+            <div className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-600/30">
               <Moon className="w-5 h-5 text-white fill-white/20" />
             </div>
             <div>
               <h1 className="text-lg font-bold tracking-tight text-white flex items-center gap-1.5">
-                Noctra <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-[#6366f1]/35 text-indigo-200 font-medium border border-indigo-400/40">Game</span>
+                Noctra <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 font-medium border border-indigo-500/30">Clean UI</span>
               </h1>
-              <p className="text-xs text-indigo-200/70 font-medium">Snore, no more.</p>
+              <p className="text-xs text-slate-400 font-medium">Snore, no more.</p>
             </div>
           </div>
 
           <div className="flex items-center space-x-2">
-            <button 
-              onClick={shuffleBackground}
-              title="Mudar cenário noturno"
-              className="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-indigo-200 transition-all flex items-center gap-1 text-xs"
-            >
-              <Wand2 className="w-3.5 h-3.5 text-amber-300" />
-              <span className="hidden sm:inline">{currentBg.name}</span>
-            </button>
-            <div className="flex items-center space-x-1 bg-black/50 border border-white/15 px-2.5 py-1.5 rounded-full text-xs font-semibold text-amber-400 shadow-sm">
+            <div className="flex items-center space-x-1 bg-slate-800/80 border border-slate-700/60 px-3 py-1.5 rounded-full text-xs font-semibold text-amber-400 shadow-sm">
               <Flame className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-              <span>{stats.streak}</span>
+              <span>{stats.streak} dias</span>
             </div>
           </div>
         </div>
       </header>
 
       {/* MAIN CONTAINER */}
-      <main className="max-w-md mx-auto px-4 pt-2 space-y-4 relative z-10">
+      <main className="max-w-md mx-auto px-4 pt-4 space-y-4 relative z-10">
         
         {activeTab === "monitor" && (
           <MonitorTab
@@ -667,8 +627,8 @@ export default function Index() {
         )}
 
         {/* LEGAL DISCLAIMER FOOTER */}
-        <div className="mt-8 pt-4 border-t border-white/10 text-center text-[11px] text-zinc-400 space-y-1">
-          <p className="font-medium text-indigo-200/80">Aviso Legal Noctra</p>
+        <div className="mt-8 pt-4 border-t border-slate-800 text-center text-[11px] text-slate-500 space-y-1">
+          <p className="font-medium text-slate-400">Aviso Legal Noctra</p>
           <p>O Noctra é uma ferramenta de bem-estar e gamificação do sono. Não substitui diagnóstico ou avaliação médica para apneia do sono.</p>
         </div>
 
@@ -686,47 +646,47 @@ export default function Index() {
       />
 
       {/* BOTTOM MOBILE NAVIGATION BAR WITH WIDER SPEECH BUBBLE & MASCOT STICKER */}
-      <nav className="fixed bottom-0 left-0 right-0 bg-black/90 backdrop-blur-xl border-t border-white/15 z-40 py-2 px-4">
+      <nav className="fixed bottom-0 left-0 right-0 bg-slate-900/95 backdrop-blur-xl border-t border-slate-800 z-40 py-2 px-4 shadow-2xl">
         <div className="max-w-md mx-auto flex justify-between items-center pr-32">
           
           <button
             onClick={() => setActiveTab("monitor")}
             className={`flex flex-col items-center space-y-0.5 transition-colors ${
-              activeTab === "monitor" ? 'text-[#6366f1]' : 'text-zinc-400 hover:text-white'
+              activeTab === "monitor" ? 'text-indigo-400 font-bold' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
             <Moon className="w-4 h-4" />
-            <span className="text-[9px] font-medium">Monitor</span>
+            <span className="text-[10px]">Monitor</span>
           </button>
 
           <button
             onClick={() => setActiveTab("challenges")}
             className={`flex flex-col items-center space-y-0.5 transition-colors ${
-              activeTab === "challenges" ? 'text-[#6366f1]' : 'text-zinc-400 hover:text-white'
+              activeTab === "challenges" ? 'text-indigo-400 font-bold' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
             <Trophy className="w-4 h-4" />
-            <span className="text-[9px] font-medium">Desafios</span>
+            <span className="text-[10px]">Desafios</span>
           </button>
 
           <button
             onClick={() => setActiveTab("history")}
             className={`flex flex-col items-center space-y-0.5 transition-colors ${
-              activeTab === "history" ? 'text-[#6366f1]' : 'text-zinc-400 hover:text-white'
+              activeTab === "history" ? 'text-indigo-400 font-bold' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
             <HistoryIcon className="w-4 h-4" />
-            <span className="text-[9px] font-medium">Histórico</span>
+            <span className="text-[10px]">Histórico</span>
           </button>
 
           <button
             onClick={() => setActiveTab("exercises")}
             className={`flex flex-col items-center space-y-0.5 transition-colors ${
-              activeTab === "exercises" ? 'text-[#6366f1]' : 'text-zinc-400 hover:text-white'
+              activeTab === "exercises" ? 'text-indigo-400 font-bold' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
             <Activity className="w-4 h-4" />
-            <span className="text-[9px] font-medium">Exercícios</span>
+            <span className="text-[10px]">Exercícios</span>
           </button>
 
         </div>
@@ -736,14 +696,13 @@ export default function Index() {
           
           <div
             onClick={cycleQuote}
-            className="absolute -top-20 right-14 bg-white text-zinc-900 p-3 rounded-2xl shadow-2xl w-[200px] cursor-pointer hover:bg-amber-50 transform -rotate-1 border-2 border-indigo-400 transition-all animate-in fade-in zoom-in-95 duration-200"
+            className="absolute -top-20 right-14 bg-slate-800 text-slate-100 p-3 rounded-2xl shadow-xl w-[200px] cursor-pointer hover:bg-slate-750 transform -rotate-1 border border-slate-700 transition-all"
             title="Toque para nova dica"
           >
-            <p className="text-[11px] font-bold text-zinc-900 leading-tight">
+            <p className="text-[11px] font-medium text-slate-200 leading-tight">
               "{currentQuoteText}"
             </p>
-            {/* Speech bubble pointer pointing towards the mascot */}
-            <div className="absolute -bottom-2 right-6 w-4 h-4 bg-white border-r-2 border-b-2 border-indigo-400 transform rotate-45"></div>
+            <div className="absolute -bottom-2 right-6 w-4 h-4 bg-slate-800 border-r border-b border-slate-700 transform rotate-45"></div>
           </div>
 
           <div
@@ -755,8 +714,8 @@ export default function Index() {
 
             {mascotMood === 'snoring' && (
               <div className="absolute -top-3 right-2 z-50 flex space-x-1 pointer-events-none">
-                <span className="text-[10px] font-black text-amber-300 animate-bounce bg-black/80 px-1.5 py-0.5 rounded-full border border-amber-400">z</span>
-                <span className="text-xs font-black text-amber-200 animate-bounce delay-150 bg-black/80 px-1.5 py-0.5 rounded-full border border-amber-400">Z</span>
+                <span className="text-[10px] font-black text-amber-300 animate-bounce bg-slate-900 px-1.5 py-0.5 rounded-full border border-slate-700">z</span>
+                <span className="text-xs font-black text-amber-200 animate-bounce delay-150 bg-slate-900 px-1.5 py-0.5 rounded-full border border-slate-700">Z</span>
               </div>
             )}
           </div>
