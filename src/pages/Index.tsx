@@ -563,13 +563,13 @@ export default function Index() {
   return (
     <div className="min-h-screen relative text-white pb-28 font-sans antialiased selection:bg-[#6366f1]/30 selection:text-white">
       
-      {/* Background Image - Adjusted to fit mobile screen proportions */}
+      {/* Background Image - Lighter Overlay for better visibility */}
       <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none flex items-center justify-center">
         <div 
           className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-all duration-1000 transform scale-100 sm:scale-105"
           style={{ backgroundImage: `url(${currentBg.url})` }}
         ></div>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/75 to-black/90 backdrop-blur-[1px]"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/45 to-black/65 backdrop-blur-[0.5px]"></div>
       </div>
 
       {/* Dimmed Nightscreen Overlay */}
