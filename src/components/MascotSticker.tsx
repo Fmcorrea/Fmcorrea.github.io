@@ -13,10 +13,10 @@ export function MascotSticker({
 }) {
   const dimensionClass = size === "large" ? "w-36 h-40" : "w-28 h-32";
 
-  // Fixed logic: "normal" or "alert" shows normal mascot, "sleepy" or "snoring" shows sleeping sticker
-  const imageSrc = (mood === "normal" || mood === "alert") 
-    ? "/mascot-sticker.png" 
-    : "/mascot-sticker_sleeping.png";
+  // When mood is sleepy/snoring (during session), use mascot-sticker_sleeping.png. Otherwise use mascot-sticker.png.
+  const imageSrc = (mood === "sleepy" || mood === "snoring") 
+    ? "/mascot-sticker_sleeping.png" 
+    : "/mascot-sticker.png";
 
   return (
     <div className={`relative ${dimensionClass} ${className} flex items-center justify-center select-none`}>

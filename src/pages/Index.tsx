@@ -275,9 +275,9 @@ export default function Index() {
   const [lastNightSummary, setLastNightSummary] = useState<NightRecord | null>(null);
   const [showSummaryModal, setShowSummaryModal] = useState(false);
 
-  const mascotMood = isMonitoring 
-    ? (currentDb > sensitivityDb ? 'alert' : 'snoring') 
-    : 'sleepy';
+  // Fora da sessão (isMonitoring = false) -> 'normal' (mascot-sticker.png)
+  // Dentro da sessão (isMonitoring = true) -> 'snoring' (mascot-sticker_sleeping.png)
+  const mascotMood = isMonitoring ? 'snoring' : 'normal';
 
   const audioContextRef = useRef<AudioContext | null>(null);
   const analyserRef = useRef<AnalyserNode | null>(null);
