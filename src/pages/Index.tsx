@@ -537,7 +537,7 @@ export default function Index() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 pb-28 font-sans antialiased selection:bg-indigo-500/30 selection:text-white">
+    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-indigo-950/90 to-purple-950/85 text-slate-100 pb-28 font-sans antialiased selection:bg-indigo-500/30 selection:text-white">
       
       {/* Dimmed Nightscreen Overlay */}
       {isDimmed && (
@@ -557,23 +557,23 @@ export default function Index() {
       )}
 
       {/* HEADER */}
-      <header className="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-xl border-b border-slate-800 px-4 py-3">
+      <header className="sticky top-0 z-40 bg-slate-950/80 backdrop-blur-xl border-b border-indigo-900/40 px-4 py-3 shadow-lg">
         <div className="max-w-md mx-auto flex items-center justify-between">
           <div className="flex items-center space-x-2.5">
-            <div className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-600/30">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-600/30 border border-indigo-400/30">
               <Moon className="w-5 h-5 text-white fill-white/20" />
             </div>
             <div>
-              <h1 className="text-lg font-bold tracking-tight text-white flex items-center gap-1.5">
-                Noctra <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 font-medium border border-indigo-500/30">Clean UI</span>
+              <h1 className="text-lg font-black tracking-tight text-white flex items-center gap-1.5">
+                Noctra <span className="text-[10px] px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 font-bold border border-indigo-500/40">Clean UI</span>
               </h1>
-              <p className="text-xs text-slate-400 font-medium">Snore, no more.</p>
+              <p className="text-xs text-indigo-200/70 font-medium">Snore, no more.</p>
             </div>
           </div>
 
           <div className="flex items-center space-x-2">
-            <div className="flex items-center space-x-1 bg-slate-800/80 border border-slate-700/60 px-3 py-1.5 rounded-full text-xs font-semibold text-amber-400 shadow-sm">
-              <Flame className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+            <div className="flex items-center space-x-1.5 bg-black/40 border border-amber-500/30 px-3 py-1.5 rounded-full text-xs font-black text-amber-300 shadow">
+              <Flame className="w-4 h-4 fill-amber-400 text-amber-400" />
               <span>{stats.streak} dias</span>
             </div>
           </div>
@@ -627,8 +627,8 @@ export default function Index() {
         )}
 
         {/* LEGAL DISCLAIMER FOOTER */}
-        <div className="mt-8 pt-4 border-t border-slate-800 text-center text-[11px] text-slate-500 space-y-1">
-          <p className="font-medium text-slate-400">Aviso Legal Noctra</p>
+        <div className="mt-8 pt-4 border-t border-indigo-900/30 text-center text-[11px] text-slate-400 space-y-1">
+          <p className="font-bold text-indigo-200">Aviso Legal Noctra</p>
           <p>O Noctra é uma ferramenta de bem-estar e gamificação do sono. Não substitui diagnóstico ou avaliação médica para apneia do sono.</p>
         </div>
 
@@ -646,13 +646,13 @@ export default function Index() {
       />
 
       {/* BOTTOM MOBILE NAVIGATION BAR WITH WIDER SPEECH BUBBLE & MASCOT STICKER */}
-      <nav className="fixed bottom-0 left-0 right-0 bg-slate-900/95 backdrop-blur-xl border-t border-slate-800 z-40 py-2 px-4 shadow-2xl">
+      <nav className="fixed bottom-0 left-0 right-0 bg-slate-950/90 backdrop-blur-xl border-t border-indigo-900/40 z-40 py-2.5 px-4 shadow-2xl">
         <div className="max-w-md mx-auto flex justify-between items-center pr-32">
           
           <button
             onClick={() => setActiveTab("monitor")}
-            className={`flex flex-col items-center space-y-0.5 transition-colors ${
-              activeTab === "monitor" ? 'text-indigo-400 font-bold' : 'text-slate-400 hover:text-slate-200'
+            className={`flex flex-col items-center space-y-0.5 transition-all ${
+              activeTab === "monitor" ? 'text-indigo-400 font-black scale-105' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
             <Moon className="w-4 h-4" />
@@ -661,8 +661,8 @@ export default function Index() {
 
           <button
             onClick={() => setActiveTab("challenges")}
-            className={`flex flex-col items-center space-y-0.5 transition-colors ${
-              activeTab === "challenges" ? 'text-indigo-400 font-bold' : 'text-slate-400 hover:text-slate-200'
+            className={`flex flex-col items-center space-y-0.5 transition-all ${
+              activeTab === "challenges" ? 'text-indigo-400 font-black scale-105' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
             <Trophy className="w-4 h-4" />
@@ -671,8 +671,8 @@ export default function Index() {
 
           <button
             onClick={() => setActiveTab("history")}
-            className={`flex flex-col items-center space-y-0.5 transition-colors ${
-              activeTab === "history" ? 'text-indigo-400 font-bold' : 'text-slate-400 hover:text-slate-200'
+            className={`flex flex-col items-center space-y-0.5 transition-all ${
+              activeTab === "history" ? 'text-indigo-400 font-black scale-105' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
             <HistoryIcon className="w-4 h-4" />
@@ -681,8 +681,8 @@ export default function Index() {
 
           <button
             onClick={() => setActiveTab("exercises")}
-            className={`flex flex-col items-center space-y-0.5 transition-colors ${
-              activeTab === "exercises" ? 'text-indigo-400 font-bold' : 'text-slate-400 hover:text-slate-200'
+            className={`flex flex-col items-center space-y-0.5 transition-all ${
+              activeTab === "exercises" ? 'text-indigo-400 font-black scale-105' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
             <Activity className="w-4 h-4" />
@@ -696,13 +696,13 @@ export default function Index() {
           
           <div
             onClick={cycleQuote}
-            className="absolute -top-20 right-14 bg-slate-800 text-slate-100 p-3 rounded-2xl shadow-xl w-[200px] cursor-pointer hover:bg-slate-750 transform -rotate-1 border border-slate-700 transition-all"
+            className="absolute -top-20 right-14 bg-slate-900/95 backdrop-blur-md text-slate-100 p-3 rounded-2xl shadow-2xl w-[200px] cursor-pointer hover:bg-slate-900 transform -rotate-1 border border-indigo-500/40 transition-all"
             title="Toque para nova dica"
           >
-            <p className="text-[11px] font-medium text-slate-200 leading-tight">
+            <p className="text-[11px] font-bold text-indigo-100 leading-tight">
               "{currentQuoteText}"
             </p>
-            <div className="absolute -bottom-2 right-6 w-4 h-4 bg-slate-800 border-r border-b border-slate-700 transform rotate-45"></div>
+            <div className="absolute -bottom-2 right-6 w-4 h-4 bg-slate-900 border-r border-b border-indigo-500/40 transform rotate-45"></div>
           </div>
 
           <div
@@ -714,8 +714,8 @@ export default function Index() {
 
             {mascotMood === 'snoring' && (
               <div className="absolute -top-3 right-2 z-50 flex space-x-1 pointer-events-none">
-                <span className="text-[10px] font-black text-amber-300 animate-bounce bg-slate-900 px-1.5 py-0.5 rounded-full border border-slate-700">z</span>
-                <span className="text-xs font-black text-amber-200 animate-bounce delay-150 bg-slate-900 px-1.5 py-0.5 rounded-full border border-slate-700">Z</span>
+                <span className="text-[10px] font-black text-amber-300 animate-bounce bg-slate-900 px-1.5 py-0.5 rounded-full border border-indigo-500/50">z</span>
+                <span className="text-xs font-black text-amber-200 animate-bounce delay-150 bg-slate-900 px-1.5 py-0.5 rounded-full border border-indigo-500/50">Z</span>
               </div>
             )}
           </div>
